@@ -1,319 +1,1002 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>割草机亚马逊看板 · 欧洲 vs 美国 · 2026-11-05</title>
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>割草机亚马逊数据看板</title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:-apple-system,'Segoe UI',Roboto,sans-serif;background:#f5f7fa;color:#1d1d1f;padding:24px 32px}
-.container{max-width:1160px;margin:0 auto}
-.top-nav{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:12px;padding:14px 20px;margin-bottom:20px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
-.top-nav .b{font-weight:700;font-size:15px}
-.top-nav .d{color:#86868b;font-size:12px;margin-left:8px}
-.top-nav .note{color:#86868b;font-size:11px}
-.kpi-row{display:flex;gap:16px;margin-bottom:20px}
-.kpi-card{flex:1;background:#fff;border-radius:14px;padding:20px 24px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
-.kpi-label{font-size:12px;color:#86868b;font-weight:600}
-.kpi-value{font-size:28px;font-weight:700;margin:4px 0}
-.kpi-change{font-size:14px;font-weight:600}
-.up{color:#34c759}.down{color:#ff3b30}
-.kpi-sub{font-size:11px;color:#86868b;margin-top:2px}
-.section{font-size:19px;font-weight:700;margin:32px 0 14px;padding-bottom:8px;border-bottom:2px solid #e5e5ea}
-.desc{font-size:12px;color:#86868b;margin-bottom:14px;line-height:1.6}
-.tbl{background:#fff;border-radius:14px;padding:18px 22px;margin-bottom:18px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
-table{width:100%;border-collapse:collapse;font-size:13px}
-th{text-align:left;padding:9px 8px;font-size:11px;color:#86868b;font-weight:600;border-bottom:1px solid #e5e5ea}
-td{padding:9px 8px;border-bottom:1px solid #f0f0f2}
-tr:last-child td{border-bottom:none}
-.num{font-variant-numeric:tabular-nums;text-align:right}
-.bar{position:relative;height:20px;background:#f0f0f2;border-radius:4px;overflow:hidden}
-.bar>i{display:block;height:100%;border-radius:4px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-@media(max-width:820px){.grid2{grid-template-columns:1fr}}
-.chart-card{background:#fff;border-radius:14px;padding:18px 22px;margin-bottom:16px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
-.chart-card h3{font-size:14px;font-weight:700;margin-bottom:2px}
-.chart-card .sub{font-size:11px;color:#86868b;margin-bottom:12px}
-.chart-wrap{position:relative;height:300px}
-.tag{display:inline-block;background:#007aff;color:#fff;font-size:10px;font-weight:700;padding:0 5px;border-radius:3px;margin-right:3px}
-.brand-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
-@media(max-width:900px){.brand-grid{grid-template-columns:1fr 1fr}}
-@media(max-width:600px){.brand-grid{grid-template-columns:1fr}}
-.model{font-weight:600;color:#1d1d1f}
-.brand-sub{color:#86868b;font-size:11px;font-weight:400}
-</style></head><body><div class="container">
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+       background: #f5f7fa; color: #1d1d1f; padding: 24px 32px; }
+.container { max-width: 1100px; margin: 0 auto; }
+
+/* Top nav */
+.top-nav { display: flex; align-items: center; justify-content: space-between;
+           margin-bottom: 20px; padding: 12px 20px; background: #fff;
+           border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+.top-nav .nav-brand { font-size: 15px; font-weight: 700; }
+.top-nav .nav-brand .nav-date { font-size: 12px; font-weight: 500; color: #86868b; margin-left: 8px; }
+.top-nav .nav-links a { font-size: 13px; color: #0071e3; text-decoration: none;
+                        margin-left: 18px; font-weight: 600; }
+.top-nav .nav-links a:hover { text-decoration: underline; }
+
+/* Section titles */
+.section-title { font-size: 20px; font-weight: 700; margin: 36px 0 16px 0; padding-bottom: 10px;
+                 border-bottom: 2px solid #e5e5ea; color: #1d1d1f; }
+.section-desc { font-size: 13px; color: #86868b; margin-bottom: 20px; line-height: 1.6; }
+
+/* KPI Cards */
+.kpi-row { display: flex; gap: 16px; margin-bottom: 24px; }
+.kpi-card { flex: 1; background: #fff; border-radius: 14px; padding: 24px 28px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+.kpi-label { font-size: 12px; color: #86868b; font-weight: 600; letter-spacing: 0.3px; }
+.kpi-value { font-size: 32px; font-weight: 700; margin: 6px 0 2px 0; letter-spacing: -0.3px; }
+.kpi-change { font-size: 14px; font-weight: 600; }
+.kpi-up { color: #34c759; }
+.kpi-down { color: #ff3b30; }
+.kpi-sub { font-size: 12px; color: #86868b; margin-top: 3px; }
+
+/* Insight box */
+.insight-box { background: #fff; border-radius: 14px; padding: 20px 28px; margin-bottom: 24px;
+               box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+.insight-box h3 { font-size: 15px; font-weight: 700; margin-bottom: 10px; }
+.insight-box p { font-size: 13.5px; line-height: 1.7; color: #48484a; margin-bottom: 6px; }
+.insight-box .tag-up { color: #34c759; font-weight: 600; }
+.insight-box .tag-down { color: #ff3b30; font-weight: 600; }
+
+/* Table with inline bars */
+.data-table-wrap { background: #fff; border-radius: 14px; padding: 20px 24px; margin-bottom: 20px;
+                   box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+.data-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.data-table th { text-align: left; padding: 10px 8px 8px 8px; font-size: 11px; color: #86868b;
+                 font-weight: 600; letter-spacing: 0.3px; border-bottom: 1px solid #e5e5ea; }
+.data-table td { padding: 10px 8px; border-bottom: 1px solid #f0f0f2; vertical-align: middle; }
+.data-table tr:last-child td { border-bottom: none; }
+
+.bar-cell { position: relative; min-width: 180px; }
+.bar-bg { position: absolute; left: 0; top: 3px; height: 24px; border-radius: 4px;
+          opacity: 0.12; z-index: 0; }
+.bar-text { position: relative; z-index: 1; display: flex; align-items: center; gap: 8px; font-weight: 600; }
+.bar-text .num { font-weight: 700; font-size: 14px; font-variant-numeric: tabular-nums; }
+.bar-text .label { font-weight: 400; color: #86868b; font-size: 12px; }
+
+.tag-up { display: inline-flex; align-items: center; gap: 2px; color: #34c759; font-weight: 600; font-size: 13px; }
+.tag-down { display: inline-flex; align-items: center; gap: 2px; color: #ff3b30; font-weight: 600; font-size: 13px; }
+.tag-neutral { color: #86868b; font-size: 13px; }
+.share-cell { color: #86868b; font-size: 12px; }
+
+/* Highlight badges */
+.badge-up { display: inline-block; background: #34c759; color: #fff; font-size: 9px;
+            font-weight: 700; padding: 1px 6px; border-radius: 3px; margin-left: 6px; vertical-align: middle; }
+.badge-down { display: inline-block; background: #ff3b30; color: #fff; font-size: 9px;
+              font-weight: 700; padding: 1px 6px; border-radius: 3px; margin-left: 6px; vertical-align: middle; }
+
+/* Chart cards */
+.chart-card { background: #fff; border-radius: 14px; padding: 20px 24px; margin-bottom: 20px;
+              box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+.chart-card h3 { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+.chart-card .sub { font-size: 12px; color: #86868b; margin-bottom: 14px; }
+.chart-wrap { position: relative; height: 340px; }
+.chart-wrap.tall { height: 420px; }
+
+/* Country brand grid */
+.brand-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+@media (max-width: 900px) { .brand-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { .brand-grid { grid-template-columns: 1fr; } }
+.brand-grid .chart-card { margin-bottom: 0; }
+
+/* Emerging table */
+.emerging-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.emerging-table th { text-align: left; padding: 8px; font-size: 11px; color: #86868b;
+                     font-weight: 600; border-bottom: 1px solid #e5e5ea; }
+.emerging-table td { padding: 10px 8px; border-bottom: 1px solid #f0f0f2; }
+.emerging-table .rank { font-size: 12px; color: #86868b; width: 28px; }
+.emerging-bar-bg { display: inline-block; height: 20px; border-radius: 4px; min-width: 4px; }
+.dual-bar-cell { position: relative; min-width: 120px; height: 24px; display: flex; align-items: center; }
+.dual-bar-fill { position: absolute; left: 0; top: 2px; height: 20px; border-radius: 4px; z-index: 0; }
+.dual-bar-label { position: relative; z-index: 1; font-weight: 600; font-size: 13px; padding-left: 8px; }
+
+/* Bidirectional bar for growth (positive=right green, negative=left red) */
+.bi-bar-cell { position: relative; height: 24px; }
+.bi-bar-fill { position: absolute; top: 2px; height: 20px; border-radius: 4px; z-index: 0; }
+.bi-bar-label { position: relative; z-index: 1; text-align: center; font-weight: 600; font-size: 12px; line-height: 24px; }
+
+/* Price range */
+.tag-top1 { display: inline-block; background: #007aff; color: #fff; font-size: 10px; font-weight: 700;
+             padding: 0 5px; border-radius: 3px; white-space: nowrap; }
+.change-up { color: #34c759; font-weight: 600; font-size: 12px; }
+.change-down { color: #ff3b30; font-weight: 600; font-size: 12px; }
+.legend-grid { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-bottom: 12px; font-size: 12px; }
+.legend-item { display: flex; align-items: center; gap: 4px; }
+.legend-dot { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
+.pr-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 800px) { .pr-grid { grid-template-columns: 1fr; } }
+.pr-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.pr-table th { text-align: left; padding: 6px 4px; font-size: 10px; color: #86868b;
+               font-weight: 600; border-bottom: 1px solid #e5e5ea; white-space: nowrap; }
+.pr-table td { padding: 6px 4px; border-bottom: 1px solid #f0f0f2; white-space: nowrap; font-size: 12px; }
+.pr-table .num { font-variant-numeric: tabular-nums; text-align: right; }
+.pr-table tr:last-child td { border-bottom: none; }
+</style>
+</head>
+<body>
+<div class="container">
+
 
 <div class="top-nav">
-  <div class="b">🗺️ 割草机亚马逊数据看板 · 欧洲 vs 美国<span class="d">2026-11-05 期（近30天累计）</span></div>
-  <div class="note">口径：同SKU + 每国大类BSR前20新增 · 配件/手推/RC坡地机已剔除 · 当地货币分箱</div>
+  <div class="nav-brand">🗺️ 割草机亚马逊数据看板<span class="nav-date">2026-12-04 期（近30天累计）</span></div>
+  <div class="nav-links">
+    <a href="archive.html">📚 往期索引</a>
+    <a href="amazon_charts_latest.html">最新一期</a>
+    <a href="index.html">首页</a>
+  </div>
 </div>
+
+
 <div class="kpi-row">
-<div class="kpi-card">
-  <div class="kpi-label">欧洲5国总销量</div>
-  <div class="kpi-value">16,884 台</div>
-  <div class="kpi-change down">-25.5%</div>
-  <div class="kpi-sub">上期 22,652 台</div>
+  <div class="kpi-card">
+    <div class="kpi-label">6国总销量</div>
+    <div class="kpi-value">30,264 台</div>
+    <div class="kpi-change kpi-up">▲ +45.3%</div>
+    <div class="kpi-sub">上期 20,829 台</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">6国总销售额</div>
+    <div class="kpi-value">$30.2M</div>
+    <div class="kpi-change kpi-up">▲ +37.1%</div>
+    <div class="kpi-sub">上期 $22.0M</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">增长引擎</div>
+    <div class="kpi-value" style="font-size:24px;">🇫🇷 法国</div>
+    <div class="kpi-sub">+117.2% | 增量 4,344 台</div>
+  </div>
 </div>
-<div class="kpi-card">
-  <div class="kpi-label">美国总销量</div>
-  <div class="kpi-value">3,945 台</div>
-  <div class="kpi-change down">-25.9%</div>
-  <div class="kpi-sub">上期 5,324 台</div>
+
+<div class="insight-box"><h3>核心发现</h3>
+<p>6国总销量 <strong>30,264台</strong>，较上期 <span class="tag-up">+45.3%</span>；总销售额 <strong>$30.2M</strong>（<span class="tag-up">+37.1%</span>）。</p><p>各国变化：🇩🇪德国+61.4%、🇺🇸美国-1.6%、🇫🇷法国+117.2%、🇮🇹意大利+21.6%、🇪🇸西班牙+13.8%、🇬🇧英国+9.5%。</p><p>增长TOP3：ECOVACS+143%、NAVIMOW+107%、ANTHBOT+82%。</p><p>下跌TOP3：Bosch-38%、LawnMaster-46%、Gardena-11%。</p><p>黑马品牌：ECOVACS(+143%,5,949台)、NAVIMOW(+107%,5,518台)、ANTHBOT(+82%,748台)。</p>
 </div>
-<div class="kpi-card">
-  <div class="kpi-label">欧洲5国总销售额</div>
-  <div class="kpi-value">$15.36M</div>
-  <div class="kpi-change down">-24.6%</div>
-  <div class="kpi-sub">上期 $20.37M</div>
+<div class="section-title">① 大盘风向标</div>
+<div class="section-desc">各国家销量、较上期变化及占比 — 条形长度 = 相对份额</div>
+<div class="data-table-wrap">
+<table class="data-table">
+<thead><tr>
+  <th style="width:72px">国家</th>
+  <th style="min-width:240px">▸ 月销量</th>
+  <th style="min-width:140px">▸ 较上期变化</th>
+  <th style="width:52px">占比</th>
+</tr></thead><tbody>
+<tr>
+  <td style="font-weight:600">🇩🇪 德国</td>
+  <td>
+    <div class="dual-bar-cell">
+      <div class="dual-bar-fill" style="width:100.0%;background:#007aff;opacity:0.12;"></div>
+      <div class="dual-bar-label">17,029台</div>
+    </div>
+  </td>
+  <td>
+    <div class="bi-bar-cell">
+      <div class="bi-bar-fill" style="left:50%;width:26%;background:#34c759;opacity:0.15;"></div>
+      <div class="bi-bar-label" style="color:#34c759;">▲ +61.4%</div>
+    </div>
+  </td>
+  <td class="share-cell">56.3%</td>
+</tr>
+<tr>
+  <td style="font-weight:600">🇺🇸 美国</td>
+  <td>
+    <div class="dual-bar-cell">
+      <div class="dual-bar-fill" style="width:22.8%;background:#34c759;opacity:0.12;"></div>
+      <div class="dual-bar-label">3,883台</div>
+    </div>
+  </td>
+  <td>
+    <div class="bi-bar-cell">
+      <div class="bi-bar-fill" style="left:49%;width:1%;background:#ff3b30;opacity:0.15;"></div>
+      <div class="bi-bar-label" style="color:#ff3b30;">▼ -1.6%</div>
+    </div>
+  </td>
+  <td class="share-cell">12.8%</td>
+</tr>
+<tr>
+  <td style="font-weight:600">🇫🇷 法国</td>
+  <td>
+    <div class="dual-bar-cell">
+      <div class="dual-bar-fill" style="width:25.5%;background:#ff9500;opacity:0.12;"></div>
+      <div class="dual-bar-label">4,344台</div>
+    </div>
+  </td>
+  <td>
+    <div class="bi-bar-cell">
+      <div class="bi-bar-fill" style="left:50%;width:50%;background:#34c759;opacity:0.15;"></div>
+      <div class="bi-bar-label" style="color:#34c759;">▲ +117.2%</div>
+    </div>
+  </td>
+  <td class="share-cell">14.4%</td>
+</tr>
+<tr>
+  <td style="font-weight:600">🇮🇹 意大利</td>
+  <td>
+    <div class="dual-bar-cell">
+      <div class="dual-bar-fill" style="width:13.2%;background:#5856d6;opacity:0.12;"></div>
+      <div class="dual-bar-label">2,244台</div>
+    </div>
+  </td>
+  <td>
+    <div class="bi-bar-cell">
+      <div class="bi-bar-fill" style="left:50%;width:9%;background:#34c759;opacity:0.15;"></div>
+      <div class="bi-bar-label" style="color:#34c759;">▲ +21.6%</div>
+    </div>
+  </td>
+  <td class="share-cell">7.4%</td>
+</tr>
+<tr>
+  <td style="font-weight:600">🇪🇸 西班牙</td>
+  <td>
+    <div class="dual-bar-cell">
+      <div class="dual-bar-fill" style="width:6.4%;background:#ff3b30;opacity:0.12;"></div>
+      <div class="dual-bar-label">1,098台</div>
+    </div>
+  </td>
+  <td>
+    <div class="bi-bar-cell">
+      <div class="bi-bar-fill" style="left:50%;width:6%;background:#34c759;opacity:0.15;"></div>
+      <div class="bi-bar-label" style="color:#34c759;">▲ +13.8%</div>
+    </div>
+  </td>
+  <td class="share-cell">3.6%</td>
+</tr>
+<tr>
+  <td style="font-weight:600">🇬🇧 英国</td>
+  <td>
+    <div class="dual-bar-cell">
+      <div class="dual-bar-fill" style="width:9.8%;background:#8e8e93;opacity:0.12;"></div>
+      <div class="dual-bar-label">1,666台</div>
+    </div>
+  </td>
+  <td>
+    <div class="bi-bar-cell">
+      <div class="bi-bar-fill" style="left:50%;width:4%;background:#34c759;opacity:0.15;"></div>
+      <div class="bi-bar-label" style="color:#34c759;">▲ +9.5%</div>
+    </div>
+  </td>
+  <td class="share-cell">5.5%</td>
+</tr>
+</tbody></table></div>
+<div class="section-title">② 竞争格局 — 品牌排名</div>
+<div class="section-desc">Top 15品牌 · 🟢正增长TOP3高亮 · 🔴负增长TOP3高亮</div>
+<div class="data-table-wrap">
+<table class="emerging-table">
+<thead><tr>
+  <th style="width:24px"></th>
+  <th>品牌</th>
+  <th style="min-width:180px">▸ 月销量</th>
+  <th style="min-width:180px">▸ 较上期变化</th>
+</tr></thead><tbody>
+<tr>
+  <td class="rank">#1</td>
+  <td style="font-weight:600">ECOVACS <span class="badge-up">▲TOP3</span></td>
+  <td>
+    <div class="dual-bar-cell">
+      <div class="dual-bar-fill" style="width:100%;background:#007aff;opacity:0.12;"></div>
+      <div class="dual-bar-label">5,949台</div>
+    </div>
+  </td>
+  <td>
+    <div class="dual-bar-cell">
+      <div class="dual-bar-fill" style="width:100%;background:#34c759;opacity:0.15;"></div>
+      <div class="dual-bar-label" style="color:#34c759;">▲ +142.9%</div>
+    </div>
+  </td>
+</tr>
+<tr>
+  <td class="rank">#2</td>
+  <td style="font-weight:600">NAVIMOW <span class="badge-up">▲TOP3</span></td>
+  <td>
+    <div class="dual-bar-cell">
+      <div class="dual-bar-fill" style="width:93%;background:#007aff;opacity:0.12;"></div>
+      <div class="dual-bar-label">5,518台</div>
+    </div>
+  </td>
+  <td>
+    <div class="dual-bar-cell">
+      <div class="dual-bar-fill" style="width:75%;background:#34c759;opacity:0.15;"></div>
+      <div class="dual-bar-label" style="color:#34c759;">▲ +106.8%</div>
+    </div>
+  </td>
+</tr>
+<tr>
+  <td class="rank">#3</td>
+  <td style="font-weight:600">Mammotion </td>
+  <td>
+    <div class="dual-bar-cell">
+      <div class="dual-bar-fill" style="width:63%;background:#007aff;opacity:0.12;"></div>
+      <div class="dual-bar-label">3,760台</div>
+    </div>
+  </td>
+  <td>
+    <div class="dual-bar-cell">
+      <div class="dual-bar-fill" style="width:29%;background:#34c759;opacity:0.15;"></div>
+      <div class="dual-bar-label" style="color:#34c759;">▲ +41.9%</div>
+    </div>
+  </td>
+</tr>
+<tr>
+  <td class="rank">#4</td>
+  <td style="font-weight:600">WORX </td>
+  <td>
+    <div class="dual-bar-cell">
+      <div class="dual-bar-fill" style="width:59%;background:#007aff;opacity:0.12;"></div>
+      <div class="dual-bar-label">3,510台</div>
+    </div>
+  </td>
+  <td>
+    <div class="dual-bar-cell">
+      <div class="dual-bar-fill" style="width:21%;background:#34c759;opacity:0.15;"></div>
+      <div class="dual-bar-label" style="color:#34c759;">▲ +30.2%</div>
+    </div>
+  </td>
+</tr>
+<tr>
+  <td class="rank">#5</td>
+  <td style="font-weight:600">MOVA </td>
+  <td>
+    <div class="dual-bar-cell">
+      <div class="dual-bar-fill" style="width:57%;background:#007aff;opacity:0.12;"></div>
+      <div class="dual-bar-label">3,364台</div>
+    </div>
+  </td>
+  <td>
+    <div class="dual-bar-cell">
+      <div class="dual-bar-fill" style="width:17%;background:#34c759;opacity:0.15;"></div>
+      <div class="dual-bar-label" style="color:#34c759;">▲ +24.1%</div>
+    </div>
+  </td>
+</tr>
+<tr>
+  <td class="rank">#6</td>
+  <td style="font-weight:600">dreame </td>
+  <td>
+    <div class="dual-bar-cell">
+      <div class="dual-bar-fill" style="width:32%;background:#007aff;opacity:0.12;"></div>
+      <div class="dual-bar-label">1,892台</div>
+    </div>
+  </td>
+  <td>
+    <div class="dual-bar-cell">
+      <div class="dual-bar-fill" style="width:21%;background:#34c759;opacity:0.15;"></div>
+      <div class="dual-bar-label" style="color:#34c759;">▲ +30.3%</div>
+    </div>
+  </td>
+</tr>
+<tr>
+  <td class="rank">#7</td>
+  <td style="font-weight:600">ANTHBOT <span class="badge-up">▲TOP3</span></td>
+  <td>
+    <div class="dual-bar-cell">
+      <div class="dual-bar-fill" style="width:13%;background:#007aff;opacity:0.12;"></div>
+      <div class="dual-bar-label">748台</div>
+    </div>
+  </td>
+  <td>
+    <div class="dual-bar-cell">
+      <div class="dual-bar-fill" style="width:57%;background:#34c759;opacity:0.15;"></div>
+      <div class="dual-bar-label" style="color:#34c759;">▲ +81.6%</div>
+    </div>
+  </td>
+</tr>
+<tr>
+  <td class="rank">#8</td>
+  <td style="font-weight:600">Sunseeker </td>
+  <td>
+    <div class="dual-bar-cell">
+      <div class="dual-bar-fill" style="width:9%;background:#007aff;opacity:0.12;"></div>
+      <div class="dual-bar-label">512台</div>
+    </div>
+  </td>
+  <td>
+    <div class="dual-bar-cell">
+      <div class="dual-bar-fill" style="width:3%;background:#ff3b30;opacity:0.15;"></div>
+      <div class="dual-bar-label" style="color:#ff3b30;">▼ -3.9%</div>
+    </div>
+  </td>
+</tr>
+<tr>
+  <td class="rank">#9</td>
+  <td style="font-weight:600">YARDCARE </td>
+  <td>
+    <div class="dual-bar-cell">
+      <div class="dual-bar-fill" style="width:8%;background:#007aff;opacity:0.12;"></div>
+      <div class="dual-bar-label">496台</div>
+    </div>
+  </td>
+  <td>
+    <div class="dual-bar-cell">
+      <div class="dual-bar-fill" style="width:2%;background:#34c759;opacity:0.15;"></div>
+      <div class="dual-bar-label" style="color:#34c759;">▲ +2.5%</div>
+    </div>
+  </td>
+</tr>
+<tr>
+  <td class="rank">#10</td>
+  <td style="font-weight:600">eufy </td>
+  <td>
+    <div class="dual-bar-cell">
+      <div class="dual-bar-fill" style="width:8%;background:#007aff;opacity:0.12;"></div>
+      <div class="dual-bar-label">468台</div>
+    </div>
+  </td>
+  <td>
+    <div class="dual-bar-cell">
+      <div class="dual-bar-fill" style="width:2%;background:#ff3b30;opacity:0.15;"></div>
+      <div class="dual-bar-label" style="color:#ff3b30;">▼ -3.1%</div>
+    </div>
+  </td>
+</tr>
+<tr>
+  <td class="rank">#11</td>
+  <td style="font-weight:600">Bosch <span class="badge-down">▼TOP3</span></td>
+  <td>
+    <div class="dual-bar-cell">
+      <div class="dual-bar-fill" style="width:7%;background:#007aff;opacity:0.12;"></div>
+      <div class="dual-bar-label">429台</div>
+    </div>
+  </td>
+  <td>
+    <div class="dual-bar-cell">
+      <div class="dual-bar-fill" style="width:26%;background:#ff3b30;opacity:0.15;"></div>
+      <div class="dual-bar-label" style="color:#ff3b30;">▼ -37.6%</div>
+    </div>
+  </td>
+</tr>
+<tr>
+  <td class="rank">#12</td>
+  <td style="font-weight:600">TerraMow </td>
+  <td>
+    <div class="dual-bar-cell">
+      <div class="dual-bar-fill" style="width:6%;background:#007aff;opacity:0.12;"></div>
+      <div class="dual-bar-label">383台</div>
+    </div>
+  </td>
+  <td>
+    <div class="dual-bar-cell">
+      <div class="dual-bar-fill" style="width:23%;background:#34c759;opacity:0.15;"></div>
+      <div class="dual-bar-label" style="color:#34c759;">▲ +33.0%</div>
+    </div>
+  </td>
+</tr>
+<tr>
+  <td class="rank">#13</td>
+  <td style="font-weight:600">LawnMaster <span class="badge-down">▼TOP3</span></td>
+  <td>
+    <div class="dual-bar-cell">
+      <div class="dual-bar-fill" style="width:6%;background:#007aff;opacity:0.12;"></div>
+      <div class="dual-bar-label">383台</div>
+    </div>
+  </td>
+  <td>
+    <div class="dual-bar-cell">
+      <div class="dual-bar-fill" style="width:32%;background:#ff3b30;opacity:0.15;"></div>
+      <div class="dual-bar-label" style="color:#ff3b30;">▼ -46.1%</div>
+    </div>
+  </td>
+</tr>
+<tr>
+  <td class="rank">#14</td>
+  <td style="font-weight:600">Gardena <span class="badge-down">▼TOP3</span></td>
+  <td>
+    <div class="dual-bar-cell">
+      <div class="dual-bar-fill" style="width:6%;background:#007aff;opacity:0.12;"></div>
+      <div class="dual-bar-label">355台</div>
+    </div>
+  </td>
+  <td>
+    <div class="dual-bar-cell">
+      <div class="dual-bar-fill" style="width:8%;background:#ff3b30;opacity:0.15;"></div>
+      <div class="dual-bar-label" style="color:#ff3b30;">▼ -11.0%</div>
+    </div>
+  </td>
+</tr>
+<tr>
+  <td class="rank">#15</td>
+  <td style="font-weight:600">Husqvarna </td>
+  <td>
+    <div class="dual-bar-cell">
+      <div class="dual-bar-fill" style="width:6%;background:#007aff;opacity:0.12;"></div>
+      <div class="dual-bar-label">349台</div>
+    </div>
+  </td>
+  <td>
+    <div class="dual-bar-cell">
+      <div class="dual-bar-fill" style="width:9%;background:#34c759;opacity:0.15;"></div>
+      <div class="dual-bar-label" style="color:#34c759;">▲ +12.6%</div>
+    </div>
+  </td>
+</tr>
+</tbody></table></div>
+<div class="section-title">③ 各国竞争格局 — 品牌销量与增长率</div>
+<div class="section-desc">各国内Top品牌排行 · 柱状图=销量 · 标签含增长率</div>
+<div class="brand-grid">
+<div class="chart-card">
+<h3>🇩🇪 德国</h3>
+<div class="sub">总量 17,029台</div>
+<div class="chart-wrap"><canvas id="chartCB_DE"></canvas></div>
 </div>
-<div class="kpi-card">
-  <div class="kpi-label">美国总销售额</div>
-  <div class="kpi-value">$6.68M</div>
-  <div class="kpi-change down">-20.7%</div>
-  <div class="kpi-sub">上期 $8.41M</div>
-</div></div><div class="section">① 大盘风向标</div><div class="desc">欧洲5国（德法意西英）分国表现 · 条形=相对销量占比</div><div class="tbl"><table><thead><tr><th>国家</th><th style="min-width:220px">▸ 月销量</th><th style="min-width:120px">较上期</th><th>上期</th></tr></thead><tbody><tr><td style="font-weight:600">🇩🇪 德国</td>
-<td><div class="bar"><i style="width:100%;background:#007aff;opacity:.25"></i></div><span style="font-size:12px;color:#48484a">10,552 台</span></td>
-<td class="down" style="font-weight:600">-28.9%</td>
-<td class="num" style="color:#86868b">14,831</td></tr><tr><td style="font-weight:600">🇫🇷 法国</td>
-<td><div class="bar"><i style="width:19%;background:#007aff;opacity:.25"></i></div><span style="font-size:12px;color:#48484a">2,000 台</span></td>
-<td class="down" style="font-weight:600">-23.7%</td>
-<td class="num" style="color:#86868b">2,622</td></tr><tr><td style="font-weight:600">🇮🇹 意大利</td>
-<td><div class="bar"><i style="width:17%;background:#007aff;opacity:.25"></i></div><span style="font-size:12px;color:#48484a">1,845 台</span></td>
-<td class="down" style="font-weight:600">-18.6%</td>
-<td class="num" style="color:#86868b">2,266</td></tr><tr><td style="font-weight:600">🇪🇸 西班牙</td>
-<td><div class="bar"><i style="width:9%;background:#007aff;opacity:.25"></i></div><span style="font-size:12px;color:#48484a">965 台</span></td>
-<td class="down" style="font-weight:600">-1.1%</td>
-<td class="num" style="color:#86868b">976</td></tr><tr><td style="font-weight:600">🇬🇧 英国</td>
-<td><div class="bar"><i style="width:14%;background:#007aff;opacity:.25"></i></div><span style="font-size:12px;color:#48484a">1,522 台</span></td>
-<td class="down" style="font-weight:600">-22.2%</td>
-<td class="num" style="color:#86868b">1,957</td></tr></tbody></table></div><div class="tbl"><table><thead><tr><th>🇺🇸 美国</th><th style="min-width:220px">▸ 月销量</th><th>较上期</th><th>上期</th></tr></thead><tbody>
-<tr><td style="font-weight:600">🇺🇸 美国</td><td><div class="bar"><i style="width:100%;background:#34c759;opacity:.25"></i></div><span style="font-size:12px;color:#48484a">3,945 台</span></td>
-<td class="down" style="font-weight:600">-25.9%</td>
-<td class="num" style="color:#86868b">5,324</td></tr></tbody></table></div><div class="section">② 品牌格局</div><div class="desc">欧洲品牌榜 vs 美国品牌榜（销量降序 · 彩色=增长率方向）</div><div class="grid2"><div class="tbl"><h3 style="font-size:14px;margin-bottom:8px">🇪🇺 欧洲品牌榜</h3><table><thead><tr><th>#</th><th>品牌</th><th style="min-width:150px">▸ 销量</th><th>较上期</th><th>销售额</th></tr></thead><tbody><tr><td class="num" style="color:#86868b">1</td>
-<td style="font-weight:600">MOVA</td>
-<td><div class="bar"><i style="width:100%;background:#ff3b30;opacity:.18"></i></div><span style="font-size:12px">2,607</span></td>
-<td class="down" style="font-weight:600">-28.2%</td>
-<td class="num" style="color:#86868b">$2.13M</td></tr><tr><td class="num" style="color:#86868b">2</td>
-<td style="font-weight:600">WORX</td>
-<td><div class="bar"><i style="width:93%;background:#ff3b30;opacity:.18"></i></div><span style="font-size:12px">2,430</span></td>
-<td class="down" style="font-weight:600">-33.1%</td>
-<td class="num" style="color:#86868b">$2.0M</td></tr><tr><td class="num" style="color:#86868b">3</td>
-<td style="font-weight:600">NAVIMOW</td>
-<td><div class="bar"><i style="width:90%;background:#ff3b30;opacity:.18"></i></div><span style="font-size:12px">2,348</span></td>
-<td class="down" style="font-weight:600">-24.5%</td>
-<td class="num" style="color:#86868b">$2.53M</td></tr><tr><td class="num" style="color:#86868b">4</td>
-<td style="font-weight:600">Mammotion</td>
-<td><div class="bar"><i style="width:89%;background:#ff3b30;opacity:.18"></i></div><span style="font-size:12px">2,313</span></td>
-<td class="down" style="font-weight:600">-21.5%</td>
-<td class="num" style="color:#86868b">$2.99M</td></tr><tr><td class="num" style="color:#86868b">5</td>
-<td style="font-weight:600">ECOVACS</td>
-<td><div class="bar"><i style="width:72%;background:#ff3b30;opacity:.18"></i></div><span style="font-size:12px">1,867</span></td>
-<td class="down" style="font-weight:600">-32.5%</td>
-<td class="num" style="color:#86868b">$1.8M</td></tr><tr><td class="num" style="color:#86868b">6</td>
-<td style="font-weight:600">dreame</td>
-<td><div class="bar"><i style="width:32%;background:#ff3b30;opacity:.18"></i></div><span style="font-size:12px">832</span></td>
-<td class="down" style="font-weight:600">-28.0%</td>
-<td class="num" style="color:#86868b">$0.89M</td></tr><tr><td class="num" style="color:#86868b">7</td>
-<td style="font-weight:600">Bosch</td>
-<td><div class="bar"><i style="width:26%;background:#ff3b30;opacity:.18"></i></div><span style="font-size:12px">688</span></td>
-<td class="down" style="font-weight:600">-16.5%</td>
-<td class="num" style="color:#86868b">$0.29M</td></tr><tr><td class="num" style="color:#86868b">8</td>
-<td style="font-weight:600">LawnMaster</td>
-<td><div class="bar"><i style="width:26%;background:#ff3b30;opacity:.18"></i></div><span style="font-size:12px">665</span></td>
-<td class="down" style="font-weight:600">-9.3%</td>
-<td class="num" style="color:#86868b">$0.26M</td></tr><tr><td class="num" style="color:#86868b">9</td>
-<td style="font-weight:600">eufy</td>
-<td><div class="bar"><i style="width:18%;background:#34c759;opacity:.18"></i></div><span style="font-size:12px">473</span></td>
-<td class="up" style="font-weight:600">+6.5%</td>
-<td class="num" style="color:#86868b">$0.61M</td></tr><tr><td class="num" style="color:#86868b">10</td>
-<td style="font-weight:600">YARDCARE</td>
-<td><div class="bar"><i style="width:18%;background:#ff3b30;opacity:.18"></i></div><span style="font-size:12px">461</span></td>
-<td class="down" style="font-weight:600">-16.8%</td>
-<td class="num" style="color:#86868b">$0.19M</td></tr><tr><td class="num" style="color:#86868b">11</td>
-<td style="font-weight:600">Gardena</td>
-<td><div class="bar"><i style="width:15%;background:#ff3b30;opacity:.18"></i></div><span style="font-size:12px">384</span></td>
-<td class="down" style="font-weight:600">-12.5%</td>
-<td class="num" style="color:#86868b">$0.25M</td></tr><tr><td class="num" style="color:#86868b">12</td>
-<td style="font-weight:600">Sunseeker</td>
-<td><div class="bar"><i style="width:15%;background:#ff3b30;opacity:.18"></i></div><span style="font-size:12px">384</span></td>
-<td class="down" style="font-weight:600">-26.4%</td>
-<td class="num" style="color:#86868b">$0.19M</td></tr></tbody></table></div><div class="tbl"><h3 style="font-size:14px;margin-bottom:8px">🇺🇸 美国品牌榜</h3><table><thead><tr><th>#</th><th>品牌</th><th style="min-width:150px">▸ 销量</th><th>较上期</th><th>销售额</th></tr></thead><tbody><tr><td class="num" style="color:#86868b">1</td>
-<td style="font-weight:600">dreame</td>
-<td><div class="bar"><i style="width:100%;background:#34c759;opacity:.18"></i></div><span style="font-size:12px">620</span></td>
-<td class="up" style="font-weight:600">+44.5%</td>
-<td class="num" style="color:#86868b">$1.31M</td></tr><tr><td class="num" style="color:#86868b">2</td>
-<td style="font-weight:600">ECOVACS</td>
-<td><div class="bar"><i style="width:94%;background:#ff3b30;opacity:.18"></i></div><span style="font-size:12px">582</span></td>
-<td class="down" style="font-weight:600">-14.2%</td>
-<td class="num" style="color:#86868b">$0.96M</td></tr><tr><td class="num" style="color:#86868b">3</td>
-<td style="font-weight:600">Greenworks</td>
-<td><div class="bar"><i style="width:73%;background:#ff3b30;opacity:.18"></i></div><span style="font-size:12px">451</span></td>
-<td class="down" style="font-weight:600">-37.6%</td>
-<td class="num" style="color:#86868b">$0.72M</td></tr><tr><td class="num" style="color:#86868b">4</td>
-<td style="font-weight:600">Mammotion</td>
-<td><div class="bar"><i style="width:54%;background:#ff3b30;opacity:.18"></i></div><span style="font-size:12px">337</span></td>
-<td class="down" style="font-weight:600">-38.7%</td>
-<td class="num" style="color:#86868b">$0.8M</td></tr><tr><td class="num" style="color:#86868b">5</td>
-<td style="font-weight:600">NAVIMOW</td>
-<td><div class="bar"><i style="width:52%;background:#ff3b30;opacity:.18"></i></div><span style="font-size:12px">320</span></td>
-<td class="down" style="font-weight:600">-26.9%</td>
-<td class="num" style="color:#86868b">$0.38M</td></tr><tr><td class="num" style="color:#86868b">6</td>
-<td style="font-weight:600">WORX</td>
-<td><div class="bar"><i style="width:43%;background:#ff3b30;opacity:.18"></i></div><span style="font-size:12px">265</span></td>
-<td class="down" style="font-weight:600">-20.7%</td>
-<td class="num" style="color:#86868b">$0.26M</td></tr><tr><td class="num" style="color:#86868b">7</td>
-<td style="font-weight:600">roborock</td>
-<td><div class="bar"><i style="width:35%;background:#ff3b30;opacity:.18"></i></div><span style="font-size:12px">214</span></td>
-<td class="down" style="font-weight:600">-29.8%</td>
-<td class="num" style="color:#86868b">$0.28M</td></tr><tr><td class="num" style="color:#86868b">8</td>
-<td style="font-weight:600">Husqvarna</td>
-<td><div class="bar"><i style="width:31%;background:#ff3b30;opacity:.18"></i></div><span style="font-size:12px">195</span></td>
-<td class="down" style="font-weight:600">-35.0%</td>
-<td class="num" style="color:#86868b">$0.76M</td></tr><tr><td class="num" style="color:#86868b">9</td>
-<td style="font-weight:600">Sunseeker</td>
-<td><div class="bar"><i style="width:24%;background:#ff3b30;opacity:.18"></i></div><span style="font-size:12px">149</span></td>
-<td class="down" style="font-weight:600">-27.3%</td>
-<td class="num" style="color:#86868b">$0.14M</td></tr><tr><td class="num" style="color:#86868b">10</td>
-<td style="font-weight:600">ANTHBOT</td>
-<td><div class="bar"><i style="width:20%;background:#ff3b30;opacity:.18"></i></div><span style="font-size:12px">125</span></td>
-<td class="down" style="font-weight:600">-47.7%</td>
-<td class="num" style="color:#86868b">$0.11M</td></tr><tr><td class="num" style="color:#86868b">11</td>
-<td style="font-weight:600">MOVA</td>
-<td><div class="bar"><i style="width:17%;background:#ff3b30;opacity:.18"></i></div><span style="font-size:12px">103</span></td>
-<td class="down" style="font-weight:600">-48.0%</td>
-<td class="num" style="color:#86868b">$0.19M</td></tr><tr><td class="num" style="color:#86868b">12</td>
-<td style="font-weight:600">HOOKII</td>
-<td><div class="bar"><i style="width:16%;background:#ff3b30;opacity:.18"></i></div><span style="font-size:12px">100</span></td>
-<td class="down" style="font-weight:600">-20.0%</td>
-<td class="num" style="color:#86868b">$0.11M</td></tr></tbody></table></div></div><div class="section">③ 各国品牌格局</div><div class="desc">欧洲5国 + 美国 · 各国内 Top6 品牌（标签=品牌与本期份额；横条绿色=正增长、红色=负增长、灰色=新进；悬停查看本期/上期销量、差值与变化率）</div><div class="brand-grid"><div class="chart-card"><h3>🇩🇪 德国</h3><div class="sub">Top6 品牌 · 本期份额（悬停看变化）</div><div class="chart-wrap" style="height:330px"><canvas id="cb_DE"></canvas></div></div><div class="chart-card"><h3>🇫🇷 法国</h3><div class="sub">Top6 品牌 · 本期份额（悬停看变化）</div><div class="chart-wrap" style="height:330px"><canvas id="cb_FR"></canvas></div></div><div class="chart-card"><h3>🇮🇹 意大利</h3><div class="sub">Top6 品牌 · 本期份额（悬停看变化）</div><div class="chart-wrap" style="height:330px"><canvas id="cb_IT"></canvas></div></div><div class="chart-card"><h3>🇪🇸 西班牙</h3><div class="sub">Top6 品牌 · 本期份额（悬停看变化）</div><div class="chart-wrap" style="height:330px"><canvas id="cb_ES"></canvas></div></div><div class="chart-card"><h3>🇬🇧 英国</h3><div class="sub">Top6 品牌 · 本期份额（悬停看变化）</div><div class="chart-wrap" style="height:330px"><canvas id="cb_GB"></canvas></div></div><div class="chart-card"><h3>🇺🇸 美国</h3><div class="sub">Top6 品牌 · 本期份额（悬停看变化）</div><div class="chart-wrap" style="height:330px"><canvas id="cb_US"></canvas></div></div></div><div class="section">④ 技术与单品排头兵</div><div class="desc">🇩🇪 德国（欧洲风向标）与 🇺🇸 美国 Top5 单品 · 当地货币售价</div><div class="grid2"><div class="tbl"><h3 style="font-size:14px;margin-bottom:8px">🇩🇪 德国 Top5 单品（EUR）</h3><table><thead><tr><th>#</th><th>品牌 / 型号</th><th class="num">销量</th><th class="num">售价</th></tr></thead><tbody><tr><td class="num" style="color:#86868b">1</td>
-<td><span class="model">NAVIMOW i205 AWD</span></td>
-<td class="num" style="font-weight:600">890</td>
-<td class="num" style="color:#86868b">€749</td></tr><tr><td class="num" style="color:#86868b">2</td>
-<td><span class="model">ECOVACS GOAT A1600</span></td>
-<td class="num" style="font-weight:600">718</td>
-<td class="num" style="color:#86868b">€999</td></tr><tr><td class="num" style="color:#86868b">3</td>
-<td><span class="model">MOVA LiDAX Ultra 1200</span></td>
-<td class="num" style="font-weight:600">654</td>
-<td class="num" style="color:#86868b">€999</td></tr><tr><td class="num" style="color:#86868b">4</td>
-<td><span class="model">WORX Vision Cloud WR306E</span></td>
-<td class="num" style="font-weight:600">619</td>
-<td class="num" style="color:#86868b">€899</td></tr><tr><td class="num" style="color:#86868b">5</td>
-<td><span class="model">MOVA ViAX 500</span></td>
-<td class="num" style="font-weight:600">573</td>
-<td class="num" style="color:#86868b">€638</td></tr></tbody></table></div><div class="tbl"><h3 style="font-size:14px;margin-bottom:8px">🇺🇸 美国 Top5 单品（USD）</h3><table><thead><tr><th>#</th><th>品牌 / 型号</th><th class="num">销量</th><th class="num">售价</th></tr></thead><tbody><tr><td class="num" style="color:#86868b">1</td>
-<td><span class="model">Greenworks C30Z</span></td>
-<td class="num" style="font-weight:600">451</td>
-<td class="num" style="color:#86868b">$1,600</td></tr><tr><td class="num" style="color:#86868b">2</td>
-<td><span class="model">ECOVACS GOAT A2000</span></td>
-<td class="num" style="font-weight:600">243</td>
-<td class="num" style="color:#86868b">$2,000</td></tr><tr><td class="num" style="color:#86868b">3</td>
-<td><span class="model">WORX Wire-Free 1/4 Acre</span></td>
-<td class="num" style="font-weight:600">240</td>
-<td class="num" style="color:#86868b">$1,000</td></tr><tr><td class="num" style="color:#86868b">4</td>
-<td><span class="model">ECOVACS GOAT O1000</span></td>
-<td class="num" style="font-weight:600">205</td>
-<td class="num" style="color:#86868b">$1,354</td></tr><tr><td class="num" style="color:#86868b">5</td>
-<td><span class="model">Husqvarna Automower 435iQ AWD</span></td>
-<td class="num" style="font-weight:600">145</td>
-<td class="num" style="color:#86868b">$5,000</td></tr></tbody></table></div></div><div class="section">⑤ 价位段分析</div><div class="desc">欧洲（欧元区EUR/英国GBP当地货币） vs 美国（USD） · 各价位段品牌构成</div><div class="grid2"><div class="tbl"><h3 style="font-size:14px;margin-bottom:8px">🇪🇺 欧洲价位段</h3><table><thead><tr><th>价位段</th><th class="num">本期</th><th class="num">上期</th><th class="num">变化</th><th>Top3品牌</th></tr></thead><tbody><tr><td><strong>500以下</strong></td>
-<td class="num">3,953</td><td class="num" style="color:#86868b">5,529</td>
-<td class="num down">-28.5%</td><td><span class="tag" style="background:#00C7BE" title="LawnMaster：665台">LawnMaster</span><span class="tag" style="background:#34C759" title="WORX：656台">WORX</span><span class="tag" style="background:#FF2D55" title="Bosch：655台">Bosch</span></td></tr><tr><td><strong>500-800</strong></td>
-<td class="num">6,153</td><td class="num" style="color:#86868b">9,299</td>
-<td class="num down">-33.8%</td><td><span class="tag" style="background:#FF9500" title="NAVIMOW：1513台">NAVIMOW</span><span class="tag" style="background:#007AFF" title="MOVA：1376台">MOVA</span><span class="tag" style="background:#FF3B30" title="Mammotion：995台">Mammotion</span></td></tr><tr><td><strong>800-1000</strong></td>
-<td class="num">4,330</td><td class="num" style="color:#86868b">4,807</td>
-<td class="num down">-9.9%</td><td><span class="tag" style="background:#5856D6" title="ECOVACS：1135台">ECOVACS</span><span class="tag" style="background:#34C759" title="WORX：769台">WORX</span><span class="tag" style="background:#007AFF" title="MOVA：748台">MOVA</span></td></tr><tr><td><strong>1000-1300</strong></td>
-<td class="num">1,110</td><td class="num" style="color:#86868b">951</td>
-<td class="num up">+16.7%</td><td><span class="tag" style="background:#F15BB5" title="eufy：286台">eufy</span><span class="tag" style="background:#FF9500" title="NAVIMOW：264台">NAVIMOW</span><span class="tag" style="background:#FF3B30" title="Mammotion：217台">Mammotion</span></td></tr><tr><td><strong>1300-1500</strong></td>
-<td class="num">520</td><td class="num" style="color:#86868b">770</td>
-<td class="num down">-32.5%</td><td><span class="tag" style="background:#FF9500" title="NAVIMOW：206台">NAVIMOW</span><span class="tag" style="background:#FF3B30" title="Mammotion：161台">Mammotion</span><span class="tag" style="background:#F15BB5" title="eufy：52台">eufy</span></td></tr><tr><td><strong>1500-1800</strong></td>
-<td class="num">308</td><td class="num" style="color:#86868b">585</td>
-<td class="num down">-47.4%</td><td><span class="tag" style="background:#FF9500" title="NAVIMOW：98台">NAVIMOW</span><span class="tag" style="background:#007AFF" title="MOVA：96台">MOVA</span><span class="tag" style="background:#FF3B30" title="Mammotion：93台">Mammotion</span></td></tr><tr><td><strong>1800-2000</strong></td>
-<td class="num">39</td><td class="num" style="color:#86868b">33</td>
-<td class="num up">+18.2%</td><td><span class="tag" style="background:#5856D6" title="ECOVACS：28台">ECOVACS</span><span class="tag" style="background:#FF3B30" title="Mammotion：10台">Mammotion</span><span class="tag" style="background:#2C3E50" title="AIWEIYA：1台">AIWEIYA</span></td></tr><tr><td><strong>2000-2400</strong></td>
-<td class="num">128</td><td class="num" style="color:#86868b">189</td>
-<td class="num down">-32.3%</td><td><span class="tag" style="background:#FF3B30" title="Mammotion：89台">Mammotion</span><span class="tag" style="background:#AF52DE" title="dreame：39台">dreame</span><span class="tag" style="background:#2ECC71" title="HOOKII：0台">HOOKII</span></td></tr><tr><td><strong>2400以上</strong></td>
-<td class="num">343</td><td class="num" style="color:#86868b">489</td>
-<td class="num down">-29.9%</td><td><span class="tag" style="background:#FF3B30" title="Mammotion：237台">Mammotion</span><span class="tag" style="background:#E74C3C" title="LYMOW：58台">LYMOW</span><span class="tag" style="background:#FF9500" title="NAVIMOW：42台">NAVIMOW</span></td></tr></tbody></table></div><div class="tbl"><h3 style="font-size:14px;margin-bottom:8px">🇺🇸 美国价位段</h3><table><thead><tr><th>价位段</th><th class="num">本期</th><th class="num">上期</th><th class="num">变化</th><th>Top3品牌</th></tr></thead><tbody><tr><td><strong>500以下</strong></td>
-<td class="num">211</td><td class="num" style="color:#86868b">374</td>
-<td class="num down">-43.6%</td><td><span class="tag" style="background:#1ABC9C" title="LEBOSBO：78台">LEBOSBO</span><span class="tag" style="background:#00C7BE" title="LawnMaster：46台">LawnMaster</span><span class="tag" style="background:#F39C12" title="BESTMOW：41台">BESTMOW</span></td></tr><tr><td><strong>500-800</strong></td>
-<td class="num">530</td><td class="num" style="color:#86868b">330</td>
-<td class="num up">+60.6%</td><td><span class="tag" style="background:#FF2D55" title="roborock：95台">roborock</span><span class="tag" style="background:#FF9500" title="NAVIMOW：93台">NAVIMOW</span><span class="tag" style="background:#F15BB5" title="Sunseeker：90台">Sunseeker</span></td></tr><tr><td><strong>800-1000</strong></td>
-<td class="num">446</td><td class="num" style="color:#86868b">1,132</td>
-<td class="num down">-60.6%</td><td><span class="tag" style="background:#34C759" title="WORX：265台">WORX</span><span class="tag" style="background:#FF9500" title="NAVIMOW：121台">NAVIMOW</span><span class="tag" style="background:#5856D6" title="ECOVACS：31台">ECOVACS</span></td></tr><tr><td><strong>1000-1300</strong></td>
-<td class="num">355</td><td class="num" style="color:#86868b">929</td>
-<td class="num down">-61.8%</td><td><span class="tag" style="background:#2ECC71" title="HOOKII：100台">HOOKII</span><span class="tag" style="background:#007AFF" title="MOVA：93台">MOVA</span><span class="tag" style="background:#F15BB5" title="Sunseeker：56台">Sunseeker</span></td></tr><tr><td><strong>1300-1500</strong></td>
-<td class="num">466</td><td class="num" style="color:#86868b">589</td>
-<td class="num down">-20.9%</td><td><span class="tag" style="background:#AF52DE" title="dreame：228台">dreame</span><span class="tag" style="background:#5856D6" title="ECOVACS：205台">ECOVACS</span><span class="tag" style="background:#FF3B30" title="Mammotion：30台">Mammotion</span></td></tr><tr><td><strong>1500-1800</strong></td>
-<td class="num">642</td><td class="num" style="color:#86868b">354</td>
-<td class="num up">+81.4%</td><td><span class="tag" style="background:#FF9500" title="Greenworks：451台">Greenworks</span><span class="tag" style="background:#FF3B30" title="Mammotion：93台">Mammotion</span><span class="tag" style="background:#FF9500" title="NAVIMOW：76台">NAVIMOW</span></td></tr><tr><td><strong>1800-2000</strong></td>
-<td class="num">369</td><td class="num" style="color:#86868b">345</td>
-<td class="num up">+7.0%</td><td><span class="tag" style="background:#5856D6" title="ECOVACS：250台">ECOVACS</span><span class="tag" style="background:#FF2D55" title="roborock：119台">roborock</span><span class="tag" style="background:#E67E22" title="DigMaster：0台">DigMaster</span></td></tr><tr><td><strong>2000-2400</strong></td>
-<td class="num">71</td><td class="num" style="color:#86868b">161</td>
-<td class="num down">-55.9%</td><td><span class="tag" style="background:#FF3B30" title="Mammotion：61台">Mammotion</span><span class="tag" style="background:#007AFF" title="MOVA：10台">MOVA</span><span class="tag" style="background:#00C7BE" title="Husqvarna：0台">Husqvarna</span></td></tr><tr><td><strong>2400以上</strong></td>
-<td class="num">855</td><td class="num" style="color:#86868b">1,110</td>
-<td class="num down">-23.0%</td><td><span class="tag" style="background:#AF52DE" title="dreame：392台">dreame</span><span class="tag" style="background:#FF3B30" title="Mammotion：153台">Mammotion</span><span class="tag" style="background:#00C7BE" title="Husqvarna：145台">Husqvarna</span></td></tr></tbody></table></div></div><div class="grid2"><div class="chart-card"><h3>🇪🇺 欧洲 · 各价位品牌构成</h3><div class="sub">堆叠柱 · 颜色=品牌</div><div class="chart-wrap" style="height:360px"><canvas id="pr_eu_stacked"></canvas></div></div><div class="chart-card"><h3>🇺🇸 美国 · 各价位品牌构成</h3><div class="sub">堆叠柱 · 颜色=品牌</div><div class="chart-wrap" style="height:360px"><canvas id="pr_us_stacked"></canvas></div></div></div>
+<div class="chart-card">
+<h3>🇺🇸 美国</h3>
+<div class="sub">总量 3,883台</div>
+<div class="chart-wrap"><canvas id="chartCB_US"></canvas></div>
+</div>
+<div class="chart-card">
+<h3>🇫🇷 法国</h3>
+<div class="sub">总量 4,344台</div>
+<div class="chart-wrap"><canvas id="chartCB_FR"></canvas></div>
+</div>
+<div class="chart-card">
+<h3>🇮🇹 意大利</h3>
+<div class="sub">总量 2,244台</div>
+<div class="chart-wrap"><canvas id="chartCB_IT"></canvas></div>
+</div>
+<div class="chart-card">
+<h3>🇪🇸 西班牙</h3>
+<div class="sub">总量 1,098台</div>
+<div class="chart-wrap"><canvas id="chartCB_ES"></canvas></div>
+</div>
+<div class="chart-card">
+<h3>🇬🇧 英国</h3>
+<div class="sub">总量 1,666台</div>
+<div class="chart-wrap"><canvas id="chartCB_GB"></canvas></div>
+</div>
+</div>
+<div class="section-title">④ 新兴势力雷达</div>
+<div class="section-desc">增速>15%且月销量>50台的品牌 · 左右两列各自用条形展示规模</div>
+<div class="data-table-wrap">
+<table class="emerging-table">
+<thead><tr>
+  <th style="width:24px"></th>
+  <th>品牌</th>
+  <th style="min-width:200px">▸ 月销量（条越长=销量越大）</th>
+  <th style="min-width:200px">▸ 较上期增长率（条越长=增速越高）</th>
+</tr></thead><tbody>
+<tr>
+  <td class="rank">#1</td>
+  <td style="font-weight:600">ECOVACS</td>
+  <td>
+    <div class="dual-bar-cell">
+      <div class="dual-bar-fill" style="width:100%;background:#007aff;opacity:0.12;"></div>
+      <div class="dual-bar-label">5,949台</div>
+    </div>
+  </td>
+  <td>
+    <div class="dual-bar-cell">
+      <div class="dual-bar-fill" style="width:100%;background:#34c759;opacity:0.15;"></div>
+      <div class="dual-bar-label" style="color:#34c759;">▲ +142.9%</div>
+    </div>
+  </td>
+</tr>
+<tr>
+  <td class="rank">#2</td>
+  <td style="font-weight:600">NAVIMOW</td>
+  <td>
+    <div class="dual-bar-cell">
+      <div class="dual-bar-fill" style="width:93%;background:#007aff;opacity:0.12;"></div>
+      <div class="dual-bar-label">5,518台</div>
+    </div>
+  </td>
+  <td>
+    <div class="dual-bar-cell">
+      <div class="dual-bar-fill" style="width:75%;background:#34c759;opacity:0.15;"></div>
+      <div class="dual-bar-label" style="color:#34c759;">▲ +106.8%</div>
+    </div>
+  </td>
+</tr>
+<tr>
+  <td class="rank">#3</td>
+  <td style="font-weight:600">ANTHBOT</td>
+  <td>
+    <div class="dual-bar-cell">
+      <div class="dual-bar-fill" style="width:13%;background:#007aff;opacity:0.12;"></div>
+      <div class="dual-bar-label">748台</div>
+    </div>
+  </td>
+  <td>
+    <div class="dual-bar-cell">
+      <div class="dual-bar-fill" style="width:57%;background:#34c759;opacity:0.15;"></div>
+      <div class="dual-bar-label" style="color:#34c759;">▲ +81.6%</div>
+    </div>
+  </td>
+</tr>
+<tr>
+  <td class="rank">#4</td>
+  <td style="font-weight:600">Mammotion</td>
+  <td>
+    <div class="dual-bar-cell">
+      <div class="dual-bar-fill" style="width:63%;background:#007aff;opacity:0.12;"></div>
+      <div class="dual-bar-label">3,760台</div>
+    </div>
+  </td>
+  <td>
+    <div class="dual-bar-cell">
+      <div class="dual-bar-fill" style="width:29%;background:#34c759;opacity:0.15;"></div>
+      <div class="dual-bar-label" style="color:#34c759;">▲ +41.9%</div>
+    </div>
+  </td>
+</tr>
+<tr>
+  <td class="rank">#5</td>
+  <td style="font-weight:600">TerraMow</td>
+  <td>
+    <div class="dual-bar-cell">
+      <div class="dual-bar-fill" style="width:6%;background:#007aff;opacity:0.12;"></div>
+      <div class="dual-bar-label">383台</div>
+    </div>
+  </td>
+  <td>
+    <div class="dual-bar-cell">
+      <div class="dual-bar-fill" style="width:23%;background:#34c759;opacity:0.15;"></div>
+      <div class="dual-bar-label" style="color:#34c759;">▲ +33.0%</div>
+    </div>
+  </td>
+</tr>
+<tr>
+  <td class="rank">#6</td>
+  <td style="font-weight:600">dreame</td>
+  <td>
+    <div class="dual-bar-cell">
+      <div class="dual-bar-fill" style="width:32%;background:#007aff;opacity:0.12;"></div>
+      <div class="dual-bar-label">1,892台</div>
+    </div>
+  </td>
+  <td>
+    <div class="dual-bar-cell">
+      <div class="dual-bar-fill" style="width:21%;background:#34c759;opacity:0.15;"></div>
+      <div class="dual-bar-label" style="color:#34c759;">▲ +30.3%</div>
+    </div>
+  </td>
+</tr>
+<tr>
+  <td class="rank">#7</td>
+  <td style="font-weight:600">WORX</td>
+  <td>
+    <div class="dual-bar-cell">
+      <div class="dual-bar-fill" style="width:59%;background:#007aff;opacity:0.12;"></div>
+      <div class="dual-bar-label">3,510台</div>
+    </div>
+  </td>
+  <td>
+    <div class="dual-bar-cell">
+      <div class="dual-bar-fill" style="width:21%;background:#34c759;opacity:0.15;"></div>
+      <div class="dual-bar-label" style="color:#34c759;">▲ +30.2%</div>
+    </div>
+  </td>
+</tr>
+<tr>
+  <td class="rank">#8</td>
+  <td style="font-weight:600">MOVA</td>
+  <td>
+    <div class="dual-bar-cell">
+      <div class="dual-bar-fill" style="width:57%;background:#007aff;opacity:0.12;"></div>
+      <div class="dual-bar-label">3,364台</div>
+    </div>
+  </td>
+  <td>
+    <div class="dual-bar-cell">
+      <div class="dual-bar-fill" style="width:17%;background:#34c759;opacity:0.15;"></div>
+      <div class="dual-bar-label" style="color:#34c759;">▲ +24.1%</div>
+    </div>
+  </td>
+</tr>
+</tbody></table></div>
+<div class="section-title">⑤ 价位段分析</div>
+<div class="section-desc">各价位段销量规模及品牌分布 · 鼠标悬停柱图查看具体数值</div>
+<div class="data-table-wrap">
+<table class="pr-table">
+<thead><tr>
+  <th>价位段</th>
+  <th class="num">总销量</th>
+  <th>主卖品牌 Top2</th>
+</tr></thead><tbody>
+<tr><td><strong>500以下</strong></td><td class='num'><strong>5,338</strong></td><td><span class="tag-top1" style="background:#FF3B30;">ECOVACS</span> <span class="tag-top1" style="background:rgba(201,199,204,0.7);">其他</span> </td></tr>
+<tr><td><strong>500-800</strong></td><td class='num'><strong>9,060</strong></td><td><span class="tag-top1" style="background:rgb(210,210,210);">MOVA</span> <span class="tag-top1" style="background:#5856D6;">WORX</span> </td></tr>
+<tr><td><strong>800-1000</strong></td><td class='num'><strong>3,974</strong></td><td><span class="tag-top1" style="background:#FF3B30;">ECOVACS</span> <span class="tag-top1" style="background:#34C759;">NAVIMOW</span> </td></tr>
+<tr><td><strong>1000-1300</strong></td><td class='num'><strong>8,003</strong></td><td><span class="tag-top1" style="background:#34C759;">NAVIMOW</span> <span class="tag-top1" style="background:#FF3B30;">ECOVACS</span> </td></tr>
+<tr><td><strong>1300-1500</strong></td><td class='num'><strong>1,320</strong></td><td><span class="tag-top1" style="background:#FF3B30;">ECOVACS</span> <span class="tag-top1" style="background:#007AFF;">Mammotion</span> </td></tr>
+<tr><td><strong>1500-1800</strong></td><td class='num'><strong>917</strong></td><td><span class="tag-top1" style="background:rgb(210,210,210);">Greenworks</span> <span class="tag-top1" style="background:#007AFF;">Mammotion</span> </td></tr>
+<tr><td><strong>1800-2000</strong></td><td class='num'><strong>368</strong></td><td><span class="tag-top1" style="background:#007AFF;">Mammotion</span> <span class="tag-top1" style="background:#E74C3C;">Husqvarna</span> </td></tr>
+<tr><td><strong>2000-2400</strong></td><td class='num'><strong>717</strong></td><td><span class="tag-top1" style="background:#007AFF;">Mammotion</span> <span class="tag-top1" style="background:#F15BB5;">dreame</span> </td></tr>
+<tr><td><strong>2400以上</strong></td><td class='num'><strong>564</strong></td><td><span class="tag-top1" style="background:rgba(201,199,204,0.7);">其他</span> <span class="tag-top1" style="background:#F15BB5;">dreame</span> </td></tr>
+</tbody></table></div>
+
+<div class="chart-card">
+  <h3>🌍 全球 · 各价位品牌构成</h3>
+  <div class="sub">累计柱状图 · 颜色=品牌 · 图例在图表下方</div>
+  <div class="legend-grid" id="pr-legend-ov"></div>
+  <div class="chart-wrap tall"><canvas id="prChartOverall"></canvas></div>
+</div>
+<div class="section-desc">各国各价位品牌构成</div>
+<div class="pr-grid">
+
+  <div class="chart-card">
+    <h3>🇩🇪 德国</h3>
+    <div class="sub">总量 17,028 台</div>
+    <div class="legend-grid" id="pr-legend-DE"></div>
+    <div class="chart-wrap"><canvas id="prChartCountry-DE"></canvas></div>
+  </div>
+
+  <div class="chart-card">
+    <h3>🇺🇸 美国</h3>
+    <div class="sub">总量 3,883 台</div>
+    <div class="legend-grid" id="pr-legend-US"></div>
+    <div class="chart-wrap"><canvas id="prChartCountry-US"></canvas></div>
+  </div>
+
+  <div class="chart-card">
+    <h3>🇫🇷 法国</h3>
+    <div class="sub">总量 4,344 台</div>
+    <div class="legend-grid" id="pr-legend-FR"></div>
+    <div class="chart-wrap"><canvas id="prChartCountry-FR"></canvas></div>
+  </div>
+
+  <div class="chart-card">
+    <h3>🇮🇹 意大利</h3>
+    <div class="sub">总量 2,242 台</div>
+    <div class="legend-grid" id="pr-legend-IT"></div>
+    <div class="chart-wrap"><canvas id="prChartCountry-IT"></canvas></div>
+  </div>
+
+  <div class="chart-card">
+    <h3>🇪🇸 西班牙</h3>
+    <div class="sub">总量 1,098 台</div>
+    <div class="legend-grid" id="pr-legend-ES"></div>
+    <div class="chart-wrap"><canvas id="prChartCountry-ES"></canvas></div>
+  </div>
+
+  <div class="chart-card">
+    <h3>🇬🇧 英国</h3>
+    <div class="sub">总量 1,666 台</div>
+    <div class="legend-grid" id="pr-legend-GB"></div>
+    <div class="chart-wrap"><canvas id="prChartCountry-GB"></canvas></div>
+  </div>
+</div>
+
+<div class="data-table-wrap" style="overflow-x:auto;">
+<table class="pr-table" style="white-space:nowrap;">
+<thead><tr>
+  <th>价位段</th>
+<th class='num'>🇩🇪德国</th>
+<th class='num'>🇺🇸美国</th>
+<th class='num'>🇫🇷法国</th>
+<th class='num'>🇮🇹意大利</th>
+<th class='num'>🇪🇸西班牙</th>
+<th class='num'>🇬🇧英国</th>
+</tr></thead><tbody>
+<tr><td><strong>500以下</strong></td>
+<td class='num'><span class='tag-top1' style='background:#FF3B30;'>ECOVACS</span> 1,055<br><span style='color:#86868b;font-size:10px;'>44.3%</span><br><span style='color:#48484a;font-size:10px;'>ECOVACS GOAT O600 RTK Mähroboter ohne Be...</span></td>
+<td class='num'><span class='tag-top1' style='background:rgb(210,210,210);'>LEBOSBO</span> 166<br><span style='color:#86868b;font-size:10px;'>66.1%</span><br><span style='color:#48484a;font-size:10px;'>V3 AI Vision Robotic Lawn Mower, 1600 Sq...</span></td>
+<td class='num'><span class='tag-top1' style='background:#FF3B30;'>ECOVACS</span> 660<br><span style='color:#86868b;font-size:10px;'>63.3%</span><br><span style='color:#48484a;font-size:10px;'>ECOVACS GOAT O600 RTK Robot Tondeuse san...</span></td>
+<td class='num'><span class='tag-top1' style='background:#FF3B30;'>ECOVACS</span> 286<br><span style='color:#86868b;font-size:10px;'>39.4%</span><br><span style='color:#48484a;font-size:10px;'>ECOVACS GOAT O600 RTK Robot Lawn Mower W...</span></td>
+<td class='num'><span class='tag-top1' style='background:#FF3B30;'>ECOVACS</span> 56<br><span style='color:#86868b;font-size:10px;'>28.0%</span><br><span style='color:#48484a;font-size:10px;'>ECOVACS Goat O600 RTK Cordless Robotic L...</span></td>
+<td class='num'><span class='tag-top1' style='background:rgb(210,210,210);'>LawnMaster</span> 186<br><span style='color:#86868b;font-size:10px;'>25.3%</span><br><span style='color:#48484a;font-size:10px;'>LawnMaster OcuMow 16 Vision Robot Lawnmo...</span></td>
+</tr>
+<tr><td><strong>500-800</strong></td>
+<td class='num'><span class='tag-top1' style='background:rgb(210,210,210);'>MOVA</span> 1,968<br><span style='color:#86868b;font-size:10px;'>33.2%</span><br><span style='color:#48484a;font-size:10px;'>MOVA LiDAX Ultra 1200 Mähroboter ohne Be...</span></td>
+<td class='num'><span class='tag-top1' style='background:#00C7BE;'>ANTHBOT</span> 153<br><span style='color:#86868b;font-size:10px;'>31.4%</span><br><span style='color:#48484a;font-size:10px;'>ANTHBOT M5 Robot Lawn Mower 1/8 Acre, Du...</span></td>
+<td class='num'><span class='tag-top1' style='background:rgb(210,210,210);'>MOVA</span> 622<br><span style='color:#86868b;font-size:10px;'>43.0%</span><br><span style='color:#48484a;font-size:10px;'>MOVA LiDAX Ultra 800 Robot Tondeuse sans...</span></td>
+<td class='num'><span class='tag-top1' style='background:rgb(210,210,210);'>MOVA</span> 89<br><span style='color:#86868b;font-size:10px;'>21.4%</span><br><span style='color:#48484a;font-size:10px;'>MOVA ViAX 500 Robot Tagliaerba</span></td>
+<td class='num'><span class='tag-top1' style='background:rgb(210,210,210);'>MOVA</span> 112<br><span style='color:#86868b;font-size:10px;'>25.2%</span><br><span style='color:#48484a;font-size:10px;'>MOVA LiDAX Ultra 800 Robot cortacésped</span></td>
+<td class='num'><span class='tag-top1' style='background:#5856D6;'>WORX</span> 223<br><span style='color:#86868b;font-size:10px;'>66.0%</span><br><span style='color:#48484a;font-size:10px;'>WORX Landroid Vision Cloud WR303E 2WD Ro...</span></td>
+</tr>
+<tr><td><strong>800-1000</strong></td>
+<td class='num'><span class='tag-top1' style='background:#FF3B30;'>ECOVACS</span> 639<br><span style='color:#86868b;font-size:10px;'>34.7%</span><br><span style='color:#48484a;font-size:10px;'>ECOVACS GOAT O1200 LiDAR PRO Mähroboter ...</span></td>
+<td class='num'><span class='tag-top1' style='background:rgb(210,210,210);'>roborock</span> 158<br><span style='color:#86868b;font-size:10px;'>54.3%</span><br><span style='color:#48484a;font-size:10px;'>Roborock RockNeo Q110H Robot Lawn Mower,...</span></td>
+<td class='num'><span class='tag-top1' style='background:#5856D6;'>WORX</span> 242<br><span style='color:#86868b;font-size:10px;'>29.4%</span><br><span style='color:#48484a;font-size:10px;'>WORX Vision Cloud 2WD WR306E Robot Tonde...</span></td>
+<td class='num'><span class='tag-top1' style='background:#FF3B30;'>ECOVACS</span> 259<br><span style='color:#86868b;font-size:10px;'>39.9%</span><br><span style='color:#48484a;font-size:10px;'>ECOVACS GOAT A1600 LiDAR PRO Robot Tagli...</span></td>
+<td class='num'><span class='tag-top1' style='background:#34C759;'>NAVIMOW</span> 45<br><span style='color:#86868b;font-size:10px;'>42.1%</span><br><span style='color:#48484a;font-size:10px;'>Segway Navimow i205 AWD Robot Cortacéspe...</span></td>
+<td class='num'><span class='tag-top1' style='background:#34C759;'>NAVIMOW</span> 200<br><span style='color:#86868b;font-size:10px;'>76.0%</span><br><span style='color:#48484a;font-size:10px;'>Segway Navimow i205 AWD Robotic Lawn Mow...</span></td>
+</tr>
+<tr><td><strong>1000-1300</strong></td>
+<td class='num'><span class='tag-top1' style='background:#34C759;'>NAVIMOW</span> 3,420<br><span style='color:#86868b;font-size:10px;'>53.5%</span><br><span style='color:#48484a;font-size:10px;'>Segway Navimow i205 AWD Mähroboter mit G...</span></td>
+<td class='num'><span class='tag-top1' style='background:#34C759;'>NAVIMOW</span> 272<br><span style='color:#86868b;font-size:10px;'>28.9%</span><br><span style='color:#48484a;font-size:10px;'>Segway Navimow i210 AWD Robot Lawn Mower...</span></td>
+<td class='num'><span class='tag-top1' style='background:#007AFF;'>Mammotion</span> 59<br><span style='color:#86868b;font-size:10px;'>43.1%</span><br><span style='color:#48484a;font-size:10px;'>MAMMOTION LUBA Mini 2 AWD 1000 Robot Ton...</span></td>
+<td class='num'><span class='tag-top1' style='background:#007AFF;'>Mammotion</span> 62<br><span style='color:#86868b;font-size:10px;'>46.3%</span><br><span style='color:#48484a;font-size:10px;'>MAMMOTION YUKA mini 2 800 LiDAR Robot Ra...</span></td>
+<td class='num'><span class='tag-top1' style='background:#F15BB5;'>dreame</span> 138<br><span style='color:#86868b;font-size:10px;'>63.6%</span><br><span style='color:#48484a;font-size:10px;'>DREAME A1 Pro 360° LiDAR 3D Cordless Per...</span></td>
+<td class='num'><span class='tag-top1' style='background:#34C759;'>NAVIMOW</span> 123<br><span style='color:#86868b;font-size:10px;'>67.2%</span><br><span style='color:#48484a;font-size:10px;'>Segway Navimow i208 LiDAR Robotic Lawn M...</span></td>
+</tr>
+<tr><td><strong>1300-1500</strong></td>
+<td class='num'><span class='tag-top1' style='background:#007AFF;'>Mammotion</span> 26<br><span style='color:#86868b;font-size:10px;'>61.9%</span><br><span style='color:#48484a;font-size:10px;'>MAMMOTION LUBA mini AWD LiDAR Mähroboter...</span></td>
+<td class='num'><span class='tag-top1' style='background:#F15BB5;'>dreame</span> 204<br><span style='color:#86868b;font-size:10px;'>39.1%</span><br><span style='color:#48484a;font-size:10px;'>[All-Terrain Wire-Free] DREAME LiDAR Rob...</span></td>
+<td class='num'><span class='tag-top1' style='background:#FF3B30;'>ECOVACS</span> 285<br><span style='color:#86868b;font-size:10px;'>51.4%</span><br><span style='color:#48484a;font-size:10px;'>Ecovacs Goat A1600 LiDAR Pro Care Kit Ro...</span></td>
+<td class='num'><span class='tag-top1' style='background:#007AFF;'>Mammotion</span> 45<br><span style='color:#86868b;font-size:10px;'>42.1%</span><br><span style='color:#48484a;font-size:10px;'>MAMMOTION LUBA mini 2 AWD 1000 Robot Tag...</span></td>
+<td class='num'><span class='tag-top1' style='background:#007AFF;'>Mammotion</span> 46<br><span style='color:#86868b;font-size:10px;'>100.0%</span><br><span style='color:#48484a;font-size:10px;'>MAMMOTION LUBA Mini 2 AWD 1500 Robot Cor...</span></td>
+<td class='num'><span class='tag-top1' style='background:#AF52DE;'>eufy</span> 41<br><span style='color:#86868b;font-size:10px;'>83.7%</span><br><span style='color:#48484a;font-size:10px;'>eufy Robot Lawn Mower, E15, Wire-Free wi...</span></td>
+</tr>
+<tr><td><strong>1500-1800</strong></td>
+<td class='num'><span class='tag-top1' style='background:#34C759;'>NAVIMOW</span> 72<br><span style='color:#86868b;font-size:10px;'>69.9%</span><br><span style='color:#48484a;font-size:10px;'>Segway Navimow i220 LiDAR Pro Mähroboter...</span></td>
+<td class='num'><span class='tag-top1' style='background:rgb(210,210,210);'>Greenworks</span> 333<br><span style='color:#86868b;font-size:10px;'>57.0%</span><br><span style='color:#48484a;font-size:10px;'>Greenworks C30Z Wire-Free Robotic Lawn M...</span></td>
+<td class='num'><span class='tag-top1' style='background:#007AFF;'>Mammotion</span> 20<br><span style='color:#86868b;font-size:10px;'>66.7%</span><br><span style='color:#48484a;font-size:10px;'>MAMMOTION YUKA 2000 Robot Tondeuse sans ...</span></td>
+<td class='num'><span class='tag-top1' style='background:#007AFF;'>Mammotion</span> 55<br><span style='color:#86868b;font-size:10px;'>44.0%</span><br><span style='color:#48484a;font-size:10px;'>MAMMOTION LUBA mini 2 AWD 1500 Robot Tag...</span></td>
+<td class='num'><span class='tag-top1' style='background:#007AFF;'>Mammotion</span> 2<br><span style='color:#86868b;font-size:10px;'>100.0%</span><br><span style='color:#48484a;font-size:10px;'>MAMMOTION LUBA Mini AWD 800 Robot Cortac...</span></td>
+<td class='num'><span class='tag-top1' style='background:#34C759;'>NAVIMOW</span> 53<br><span style='color:#86868b;font-size:10px;'>72.6%</span><br><span style='color:#48484a;font-size:10px;'>Segway Navimow i210 LiDAR Pro Robotic La...</span></td>
+</tr>
+<tr><td><strong>1800-2000</strong></td>
+<td class='num' style='color:#d2d2d7;'>-</td>
+<td class='num'><span class='tag-top1' style='background:#007AFF;'>Mammotion</span> 162<br><span style='color:#86868b;font-size:10px;'>46.6%</span><br><span style='color:#48484a;font-size:10px;'>Mammotion LUBA 2 AWD 3000X Robot Lawn Mo...</span></td>
+<td class='num' style='color:#d2d2d7;'>-</td>
+<td class='num'><span class='tag-top1' style='background:#007AFF;'>Mammotion</span> 10<br><span style='color:#86868b;font-size:10px;'>100.0%</span><br><span style='color:#48484a;font-size:10px;'>MAMMOTION LUBA mini AWD 1500 Robot Tagli...</span></td>
+<td class='num'><span class='tag-top1' style='background:#007AFF;'>Mammotion</span> 4<br><span style='color:#86868b;font-size:10px;'>57.1%</span><br><span style='color:#48484a;font-size:10px;'>MAMMOTION LUBA 3 AWD 1500 Robot Cortacés...</span></td>
+<td class='num'><span class='tag-top1' style='background:#007AFF;'>Mammotion</span> 3<br><span style='color:#86868b;font-size:10px;'>100.0%</span><br><span style='color:#48484a;font-size:10px;'>MAMMOTION LUBA 3 AWD 1500 Robotic Lawnmo...</span></td>
+</tr>
+<tr><td><strong>2000-2400</strong></td>
+<td class='num'><span class='tag-top1' style='background:#007AFF;'>Mammotion</span> 237<br><span style='color:#86868b;font-size:10px;'>82.0%</span><br><span style='color:#48484a;font-size:10px;'>Mammotion LUBA 3 AWD Mähroboter, 3000㎡+R...</span></td>
+<td class='num'><span class='tag-top1' style='background:#F15BB5;'>dreame</span> 92<br><span style='color:#86868b;font-size:10px;'>98.9%</span><br><span style='color:#48484a;font-size:10px;'>DREAME LiDAR 3500 Robot Lawn Mower A3 AW...</span></td>
+<td class='num'><span class='tag-top1' style='background:#007AFF;'>Mammotion</span> 250<br><span style='color:#86868b;font-size:10px;'>100.0%</span><br><span style='color:#48484a;font-size:10px;'>Mammotion LUBA 3 AWD 3000 Robot tondeuse...</span></td>
+<td class='num'><span class='tag-top1' style='background:#007AFF;'>Mammotion</span> 17<br><span style='color:#86868b;font-size:10px;'>100.0%</span><br><span style='color:#48484a;font-size:10px;'>MAMMOTION LUBA 2 AWD 3000 Robot Tagliaer...</span></td>
+<td class='num'><span class='tag-top1' style='background:#007AFF;'>Mammotion</span> 45<br><span style='color:#86868b;font-size:10px;'>91.8%</span><br><span style='color:#48484a;font-size:10px;'>MAMMOTION LUBA 3 AWD 3000 Robot Cortacés...</span></td>
+<td class='num'><span class='tag-top1' style='background:#007AFF;'>Mammotion</span> 19<br><span style='color:#86868b;font-size:10px;'>100.0%</span><br><span style='color:#48484a;font-size:10px;'>MAMMOTION LUBA 3 AWD 3000 Robotic Lawnmo...</span></td>
+</tr>
+<tr><td><strong>2400以上</strong></td>
+<td class='num'><span class='tag-top1' style='background:#999;'>LYMOW</span> 32<br><span style='color:#86868b;font-size:10px;'>60.4%</span><br><span style='color:#48484a;font-size:10px;'>Lymow One Plus Mähroboter ohne Begrenzun...</span></td>
+<td class='num'><span class='tag-top1' style='background:#999;'>LYMOW</span> 96<br><span style='color:#86868b;font-size:10px;'>26.4%</span><br><span style='color:#48484a;font-size:10px;'>Lymow One Plus Robot Lawn Mower, Wire-Fr...</span></td>
+<td class='num'><span class='tag-top1' style='background:#999;'>LYMOW</span> 27<br><span style='color:#86868b;font-size:10px;'>45.0%</span><br><span style='color:#48484a;font-size:10px;'>Lymow One Plus Robot Tondeuse Évitement ...</span></td>
+<td class='num'><span class='tag-top1' style='background:#007AFF;'>Mammotion</span> 31<br><span style='color:#86868b;font-size:10px;'>51.7%</span><br><span style='color:#48484a;font-size:10px;'>MAMMOTION LUBA 3 AWD 3000 con Supporto p...</span></td>
+<td class='num'><span class='tag-top1' style='background:#007AFF;'>Mammotion</span> 25<br><span style='color:#86868b;font-size:10px;'>100.0%</span><br><span style='color:#48484a;font-size:10px;'>MAMMOTION LUBA 3 AWD 1500 Robot Cortacés...</span></td>
+<td class='num'><span class='tag-top1' style='background:#999;'>LYMOW</span> 2<br><span style='color:#86868b;font-size:10px;'>100.0%</span><br><span style='color:#48484a;font-size:10px;'>Lymow One Plus Robot Lawn Mower, Wire-Fr...</span></td>
+</tr>
+</tbody></table>
+<div style="color:#86868b;font-size:11px;line-height:1.6;margin:8px 2px 0;">📌 备注：每个单元格中，彩色标签为该<strong>国家 × 价位段</strong>内销量第一的品牌，其后数字为该品牌销量；下方百分比＝该 TOP1 品牌销量 ÷ 此国家此价位段总销量（即在该价位段内的份额，<strong>非占全国总量</strong>）；第三行为该价位段该国销量第一的单品型号。价位按各站点当地货币标价切分（€/£/$）。</div></div>
+
 <script>
-const CB = {"DE": {"brand_names": ["NAVIMOW", "WORX", "Mammotion", "MOVA", "ECOVACS", "dreame"], "labels": ["NAVIMOW  17.1%", "WORX  16.3%", "Mammotion  14.9%", "MOVA  13.3%", "ECOVACS  11.0%", "dreame  4.5%"], "sales": [1800, 1722, 1571, 1407, 1163, 474], "prev": [2387, 2741, 1891, 2161, 1894, 704], "diff": [-587, -1019, -320, -754, -731, -230], "growths": [-24.6, -37.2, -16.9, -34.9, -38.6, -32.7]}, "FR": {"brand_names": ["MOVA", "Mammotion", "ECOVACS", "WORX", "NAVIMOW", "dreame"], "labels": ["MOVA  22.0%", "Mammotion  13.6%", "ECOVACS  13.4%", "WORX  12.3%", "NAVIMOW  9.8%", "dreame  8.2%"], "sales": [440, 272, 267, 246, 197, 163], "prev": [515, 508, 411, 288, 240, 189], "diff": [-75, -236, -144, -42, -43, -26], "growths": [-14.6, -46.5, -35.0, -14.6, -17.9, -13.8]}, "IT": {"brand_names": ["MOVA", "ECOVACS", "LawnMaster", "WORX", "NAVIMOW", "Mammotion"], "labels": ["MOVA  24.0%", "ECOVACS  17.2%", "LawnMaster  8.3%", "WORX  7.9%", "NAVIMOW  7.9%", "Mammotion  7.2%"], "sales": [442, 318, 153, 145, 145, 132], "prev": [594, 320, 190, 200, 192, 169], "diff": [-152, -2, -37, -55, -47, -37], "growths": [-25.6, -0.6, -19.5, -27.5, -24.5, -21.9]}, "ES": {"brand_names": ["Mammotion", "WORX", "MOVA", "LawnMaster", "NAVIMOW", "dreame"], "labels": ["Mammotion  25.8%", "WORX  16.5%", "MOVA  14.9%", "LawnMaster  11.2%", "NAVIMOW  6.7%", "dreame  5.8%"], "sales": [249, 159, 144, 108, 65, 56], "prev": [186, 217, 149, 65, 56, 63], "diff": [63, -58, -5, 43, 9, -7], "growths": [33.9, -26.7, -3.4, 66.2, 16.1, -11.1]}, "GB": {"brand_names": ["Bosch", "LawnMaster", "MOVA", "WORX", "NAVIMOW", "eufy"], "labels": ["Bosch  21.3%", "LawnMaster  14.1%", "MOVA  11.4%", "WORX  10.4%", "NAVIMOW  9.3%", "eufy  6.8%"], "sales": [324, 214, 174, 158, 141, 104], "prev": [350, 237, 214, 188, 235, 63], "diff": [-26, -23, -40, -30, -94, 41], "growths": [-7.4, -9.7, -18.7, -16.0, -40.0, 65.1]}, "US": {"brand_names": ["dreame", "ECOVACS", "Greenworks", "Mammotion", "NAVIMOW", "WORX"], "labels": ["dreame  15.7%", "ECOVACS  14.8%", "Greenworks  11.4%", "Mammotion  8.5%", "NAVIMOW  8.1%", "WORX  6.7%"], "sales": [620, 582, 451, 337, 320, 265], "prev": [429, 678, 723, 550, 438, 334], "diff": [191, -96, -272, -213, -118, -69], "growths": [44.5, -14.2, -37.6, -38.7, -26.9, -20.7]}};
-const PR = {"eu": {"labels": ["500以下", "500-800", "800-1000", "1000-1300", "1300-1500", "1500-1800", "1800-2000", "2000-2400", "2400以上"], "datasets": [{"label": "MOVA", "data": [321, 1376, 748, 61, 5, 96, 0, 0, 0], "color": "#007AFF"}, {"label": "WORX", "data": [656, 776, 769, 187, 31, 11, 0, 0, 0], "color": "#34C759"}, {"label": "NAVIMOW", "data": [0, 1513, 225, 264, 206, 98, 0, 0, 42], "color": "#FF9500"}, {"label": "Mammotion", "data": [0, 995, 511, 217, 161, 93, 10, 89, 237], "color": "#FF3B30"}, {"label": "ECOVACS", "data": [214, 450, 1135, 34, 6, 0, 28, 0, 0], "color": "#5856D6"}, {"label": "dreame", "data": [0, 190, 601, 0, 0, 2, 0, 39, 0], "color": "#AF52DE"}, {"label": "Bosch", "data": [655, 33, 0, 0, 0, 0, 0, 0, 0], "color": "#FF2D55"}, {"label": "LawnMaster", "data": [665, 0, 0, 0, 0, 0, 0, 0, 0], "color": "#00C7BE"}, {"label": "eufy", "data": [0, 73, 62, 286, 52, 0, 0, 0, 0], "color": "#F15BB5"}, {"label": "YARDCARE", "data": [429, 32, 0, 0, 0, 0, 0, 0, 0], "color": "#9B59B6"}, {"label": "其他", "data": [1013, 715, 279, 61, 59, 8, 1, 0, 64], "color": "rgba(201,199,204,0.7)"}]}, "us": {"labels": ["500以下", "500-800", "800-1000", "1000-1300", "1300-1500", "1500-1800", "1800-2000", "2000-2400", "2400以上"], "datasets": [{"label": "dreame", "data": [0, 0, 0, 0, 228, 0, 0, 0, 392], "color": "#007AFF"}, {"label": "ECOVACS", "data": [0, 52, 31, 0, 205, 0, 250, 0, 44], "color": "#34C759"}, {"label": "Greenworks", "data": [0, 0, 0, 0, 0, 451, 0, 0, 0], "color": "#FF9500"}, {"label": "Mammotion", "data": [0, 0, 0, 0, 30, 93, 0, 61, 153], "color": "#FF3B30"}, {"label": "NAVIMOW", "data": [0, 93, 121, 0, 0, 76, 0, 0, 30], "color": "#5856D6"}, {"label": "WORX", "data": [0, 0, 265, 0, 0, 0, 0, 0, 0], "color": "#AF52DE"}, {"label": "roborock", "data": [0, 95, 0, 0, 0, 0, 119, 0, 0], "color": "#FF2D55"}, {"label": "Husqvarna", "data": [0, 50, 0, 0, 0, 0, 0, 0, 145], "color": "#00C7BE"}, {"label": "Sunseeker", "data": [0, 90, 0, 56, 0, 0, 0, 0, 3], "color": "#F15BB5"}, {"label": "ANTHBOT", "data": [0, 80, 0, 45, 0, 0, 0, 0, 0], "color": "#9B59B6"}, {"label": "其他", "data": [211, 70, 29, 254, 3, 22, 0, 10, 88], "color": "rgba(201,199,204,0.7)"}]}};
-const EUC = ['DE','FR','IT','ES','GB','US'];
-EUC.forEach(cc => {
-  const el = document.getElementById('cb_' + cc);
-  if (!el || !CB[cc]) return;
-  const cd = CB[cc];
-  const gColor = g => g === null ? '#86868b' : (g >= 0 ? '#248a3d' : '#d70015');
-  new Chart(el, {
-    type: 'bar',
-    data: { labels: cd.labels, datasets: [{
-      data: cd.sales,
-      backgroundColor: cd.growths.map(g => g === null ? 'rgba(142,142,147,0.6)' : (g >= 0 ? 'rgba(52,199,89,0.7)' : 'rgba(255,59,48,0.7)')),
-      borderColor: cd.growths.map(g => g === null ? '#8e8e93' : (g >= 0 ? '#34c759' : '#ff3b30')),
-      borderWidth: 1, borderRadius: 3,
-    }]},
-    options: {
-      indexAxis: 'y', responsive: true, maintainAspectRatio: false,
-      layout: { padding: { right: 6 } },
-      plugins: {
-        legend: { display: false },
-        tooltip: {
-          callbacks: {
-            title: items => cd.brand_names[items[0].dataIndex],
-            label: item => {
-              const i = item.dataIndex, g = cd.growths[i];
-              return [`本期销量：${cd.sales[i]} 台`,
-                      `上期销量：${cd.prev[i]} 台`,
-                      `差值：${cd.diff[i] >= 0 ? '+' : ''}${cd.diff[i]} 台`,
-                      `变化率：${g === null ? '新增（上期无）' : (g >= 0 ? '+' : '') + g + '%'}`];
+Chart.register(ChartDataLabels);
+Chart.defaults.plugins.datalabels.display = false;
+
+const DATA = {"countryBrands": {"DE": {"labels": ["NAVIMOW", "ECOVACS", "WORX", "MOVA", "Mammotion", "dreame"], "sales": [4106, 3464, 2499, 2114, 1699, 729], "growths": [128.1, 197.9, 45.1, 50.2, 8.1, 53.8]}, "US": {"labels": ["ECOVACS", "Mammotion", "NAVIMOW", "dreame", "Greenworks", "roborock"], "sales": [519, 435, 401, 355, 333, 209], "growths": [-10.8, 29.1, 25.3, -42.7, -26.2, -2.3]}, "FR": {"labels": ["ECOVACS", "Mammotion", "MOVA", "dreame", "WORX", "NAVIMOW"], "sales": [1159, 852, 638, 533, 350, 264], "growths": [334.1, 213.2, 45.0, 227.0, 42.3, 34.0]}, "IT": {"labels": ["ECOVACS", "Mammotion", "MOVA", "NAVIMOW", "YARDCARE", "dreame"], "sales": [612, 311, 302, 268, 161, 115], "growths": [92.5, 135.6, -31.7, 84.8, 36.4, 11.7]}, "ES": {"labels": ["Mammotion", "dreame", "WORX", "MOVA", "ECOVACS", "NAVIMOW"], "sales": [250, 145, 126, 118, 107, 90], "growths": [0.4, 158.9, -20.8, -18.1, 154.8, 38.5]}, "GB": {"labels": ["NAVIMOW", "WORX", "Mammotion", "LawnMaster", "Bosch", "YARDCARE"], "sales": [389, 240, 213, 186, 172, 99], "growths": [175.9, 51.9, 139.3, -13.1, -46.9, 135.7]}}};
+
+const COLORS = {
+    positive: 'rgba(52,199,89,0.85)',
+    positiveBorder: 'rgba(52,199,89,1)',
+    negative: 'rgba(255,59,48,0.85)',
+    negativeBorder: 'rgba(255,59,48,1)',
+    neutral: 'rgba(142,142,147,0.5)',
+    grid: 'rgba(0,0,0,0.06)',
+};
+
+function fmtNum(n) {
+    if (n >= 10000) return (n/10000).toFixed(1) + '\u4e07';
+    if (n >= 1000) return (n/1000).toFixed(1) + 'k';
+    return n.toString();
+}
+
+// ── ③ 各国竞争格局 ──
+const countryCodes = ['DE', 'US', 'FR', 'IT', 'ES', 'GB'];
+countryCodes.forEach(code => {
+    const el = document.getElementById('chartCB_' + code);
+    if (!el) return;
+    const cd = DATA.countryBrands[code];
+    if (!cd || !cd.labels.length) return;
+
+    const barColors = cd.growths.map(g => g >= 0 ? 'rgba(52,199,89,0.7)' : 'rgba(255,59,48,0.7)');
+    const barBorders = cd.growths.map(g => g >= 0 ? '#34c759' : '#ff3b30');
+
+    new Chart(el, {
+        type: 'bar',
+        data: {
+            labels: cd.labels,
+            datasets: [{
+                data: cd.sales,
+                backgroundColor: barColors,
+                borderColor: barBorders,
+                borderWidth: 1,
+                borderRadius: 3,
+            }]
+        },
+        options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            clip: false,
+            layout: {
+                padding: { right: 30, left: 5, top: 5, bottom: 5 }
+            },
+            plugins: {
+                legend: { display: false },
+                datalabels: {
+                    display: true,
+                    anchor: 'end',
+                    align: 'end',
+                    offset: 2,
+                    formatter: (v, ctx) => {
+                        const g = cd.growths[ctx.dataIndex];
+                        let txt = fmtNum(v);
+                        if (g !== 0) {
+                            const p = g > 0 ? '+' : '';
+                            txt += ' (' + p + g.toFixed(0) + '%)';
+                        }
+                        return txt;
+                    },
+                    font: { size: 9, weight: '600' },
+                    color: (ctx) => {
+                        const g = cd.growths[ctx.dataIndex];
+                        if (g > 0) return '#34c759';
+                        if (g < 0) return '#ff3b30';
+                        return '#86868b';
+                    }
+                }
+            },
+            scales: {
+                x: { display: false, grid: { display: false } },
+                y: { grid: { display: false }, ticks: { font: { size: 9 } } }
             }
-          }
         }
-      },
-      scales: {
-        x: { display: false },
-        y: {
-          grid: { display: false },
-          ticks: {
-            autoSkip: false, font: { size: 11, weight: '600' },
-            color: '#1d1d1f',
-            callback: function(value, index) { return cd.labels[index]; }
-          }
-        }
-      }
-    }
-  });
+    });
 });
-[['eu','pr_eu_stacked'],['us','pr_us_stacked']].forEach(([k,id]) => {
-  const el = document.getElementById(id);
-  if (!el || !PR[k]) return;
-  new Chart(el, {
-    type: 'bar',
-    data: { labels: PR[k].labels, datasets: PR[k].datasets.map(ds => ({ label: ds.label, data: ds.data, backgroundColor: ds.color, borderWidth: 0.5 })) },
-    options: {
-      responsive: true, maintainAspectRatio: false,
-      plugins: { legend: { display: false } },
-      scales: {
-        x: { stacked: true, grid: { display: false }, ticks: { font: { size: 9, weight: '600' } } },
-        y: { stacked: true, beginAtZero: true, grid: { color: 'rgba(0,0,0,0.06)' }, ticks: { font: { size: 9 } } }
-      }
+
+// ── ⑤ 价位段 Stacked Bars ──
+const PR_DATA = {"overall": {"labels": ["500以下", "500-800", "800-1000", "1000-1300", "1300-1500", "1500-1800", "1800-2000", "2000-2400", "2400以上"], "datasets": [{"label": "ECOVACS", "data": [2140, 556, 1133, 1627, 488, 0, 5, 0, 0], "backgroundColor": "#FF3B30"}, {"label": "NAVIMOW", "data": [0, 603, 618, 3922, 31, 178, 90, 0, 76], "backgroundColor": "#34C759"}, {"label": "Mammotion", "data": [4, 1077, 540, 612, 370, 330, 179, 568, 80], "backgroundColor": "#007AFF"}, {"label": "WORX", "data": [590, 2065, 333, 472, 43, 7, 0, 0, 0], "backgroundColor": "#5856D6"}, {"label": "MOVA", "data": [50, 2806, 247, 156, 44, 0, 0, 52, 9], "backgroundColor": "rgb(210,210,210)"}, {"label": "dreame", "data": [0, 466, 167, 863, 204, 0, 3, 96, 93], "backgroundColor": "#F15BB5"}, {"label": "ANTHBOT", "data": [27, 673, 10, 12, 0, 26, 0, 0, 0], "backgroundColor": "#00C7BE"}, {"label": "Sunseeker", "data": [212, 172, 51, 65, 0, 12, 0, 0, 0], "backgroundColor": "#FF2D55"}, {"label": "YARDCARE", "data": [470, 25, 1, 0, 0, 0, 0, 0, 0], "backgroundColor": "#2ECC71"}, {"label": "eufy", "data": [0, 13, 386, 2, 67, 0, 0, 0, 0], "backgroundColor": "#AF52DE"}, {"label": "Bosch", "data": [402, 27, 0, 0, 0, 0, 0, 0, 0], "backgroundColor": "#F39C12"}, {"label": "TerraMow", "data": [0, 212, 171, 0, 0, 0, 0, 0, 0], "backgroundColor": "rgb(210,210,210)"}, {"label": "LawnMaster", "data": [364, 19, 0, 0, 0, 0, 0, 0, 0], "backgroundColor": "rgb(210,210,210)"}, {"label": "Gardena", "data": [214, 83, 45, 13, 0, 0, 0, 0, 0], "backgroundColor": "#9B59B6"}, {"label": "Husqvarna", "data": [0, 99, 25, 126, 0, 7, 91, 1, 0], "backgroundColor": "#E74C3C"}, {"label": "Greenworks", "data": [10, 0, 0, 0, 3, 333, 0, 0, 0], "backgroundColor": "rgb(210,210,210)"}, {"label": "roborock", "data": [0, 0, 208, 6, 0, 0, 0, 0, 51], "backgroundColor": "rgb(210,210,210)"}, {"label": "LEBOSBO", "data": [212, 0, 0, 0, 0, 0, 0, 0, 0], "backgroundColor": "rgb(210,210,210)"}, {"label": "其他", "data": [643, 164, 39, 127, 70, 24, 0, 0, 255], "backgroundColor": "rgba(201,199,204,0.7)"}], "totals": [5338, 9060, 3974, 8003, 1320, 917, 368, 717, 564]}, "countries": {"DE": {"labels": ["500以下", "500-800", "800-1000", "1000-1300", "1300-1500", "1500-1800", "1800-2000", "2000-2400", "2400以上"], "datasets": [{"label": "ECOVACS", "data": [1055, 375, 639, 1395, 0, 0, 0, 0, 0], "backgroundColor": "#FF3B30"}, {"label": "NAVIMOW", "data": [0, 506, 86, 3420, 13, 72, 0, 0, 9], "backgroundColor": "#34C759"}, {"label": "Mammotion", "data": [0, 628, 364, 413, 26, 31, 0, 237, 0], "backgroundColor": "#007AFF"}, {"label": "WORX", "data": [467, 1725, 0, 307, 0, 0, 0, 0, 0], "backgroundColor": "#5856D6"}, {"label": "MOVA", "data": [0, 1968, 94, 0, 0, 0, 0, 52, 0], "backgroundColor": "rgb(210,210,210)"}, {"label": "dreame", "data": [0, 0, 0, 717, 0, 0, 0, 0, 12], "backgroundColor": "#F15BB5"}, {"label": "ANTHBOT", "data": [2, 414, 7, 0, 0, 0, 0, 0, 0], "backgroundColor": "#00C7BE"}, {"label": "Sunseeker", "data": [79, 0, 47, 0, 0, 0, 0, 0, 0], "backgroundColor": "#FF2D55"}, {"label": "YARDCARE", "data": [146, 6, 1, 0, 0, 0, 0, 0, 0], "backgroundColor": "#2ECC71"}, {"label": "eufy", "data": [0, 0, 367, 2, 0, 0, 0, 0, 0], "backgroundColor": "#AF52DE"}, {"label": "Bosch", "data": [143, 0, 0, 0, 0, 0, 0, 0, 0], "backgroundColor": "#F39C12"}, {"label": "TerraMow", "data": [0, 201, 135, 0, 0, 0, 0, 0, 0], "backgroundColor": "rgb(210,210,210)"}, {"label": "LawnMaster", "data": [34, 0, 0, 0, 0, 0, 0, 0, 0], "backgroundColor": "rgb(210,210,210)"}, {"label": "Gardena", "data": [193, 42, 44, 0, 0, 0, 0, 0, 0], "backgroundColor": "#9B59B6"}, {"label": "Husqvarna", "data": [0, 31, 0, 124, 0, 0, 0, 0, 0], "backgroundColor": "#E74C3C"}, {"label": "Greenworks", "data": [0, 0, 0, 0, 3, 0, 0, 0, 0], "backgroundColor": "rgb(210,210,210)"}, {"label": "roborock", "data": [0, 0, 49, 0, 0, 0, 0, 0, 0], "backgroundColor": "rgb(210,210,210)"}, {"label": "LEBOSBO", "data": [15, 0, 0, 0, 0, 0, 0, 0, 0], "backgroundColor": "rgb(210,210,210)"}, {"label": "其他", "data": [249, 32, 7, 12, 0, 0, 0, 0, 32], "backgroundColor": "rgba(201,199,204,0.7)"}], "totals": [2383, 5928, 1840, 6390, 42, 103, 0, 289, 53]}, "US": {"labels": ["500以下", "500-800", "800-1000", "1000-1300", "1300-1500", "1500-1800", "1800-2000", "2000-2400", "2400以上"], "datasets": [{"label": "ECOVACS", "data": [0, 67, 19, 225, 203, 0, 5, 0, 0], "backgroundColor": "#FF3B30"}, {"label": "NAVIMOW", "data": [0, 0, 0, 272, 0, 0, 90, 0, 39], "backgroundColor": "#34C759"}, {"label": "Mammotion", "data": [0, 0, 0, 0, 27, 222, 162, 0, 24], "backgroundColor": "#007AFF"}, {"label": "WORX", "data": [0, 0, 50, 142, 0, 0, 0, 0, 0], "backgroundColor": "#5856D6"}, {"label": "MOVA", "data": [0, 0, 0, 118, 0, 0, 0, 0, 9], "backgroundColor": "rgb(210,210,210)"}, {"label": "dreame", "data": [0, 0, 0, 3, 204, 0, 0, 92, 56], "backgroundColor": "#F15BB5"}, {"label": "ANTHBOT", "data": [0, 153, 0, 12, 0, 0, 0, 0, 0], "backgroundColor": "#00C7BE"}, {"label": "Sunseeker", "data": [0, 131, 0, 65, 0, 12, 0, 0, 0], "backgroundColor": "#FF2D55"}, {"label": "YARDCARE", "data": [0, 6, 0, 0, 0, 0, 0, 0, 0], "backgroundColor": "#2ECC71"}, {"label": "eufy", "data": [0, 0, 0, 0, 26, 0, 0, 0, 0], "backgroundColor": "#AF52DE"}, {"label": "Bosch", "data": [0, 0, 0, 0, 0, 0, 0, 0, 0], "backgroundColor": "#F39C12"}, {"label": "TerraMow", "data": [0, 0, 32, 0, 0, 0, 0, 0, 0], "backgroundColor": "rgb(210,210,210)"}, {"label": "LawnMaster", "data": [38, 0, 0, 0, 0, 0, 0, 0, 0], "backgroundColor": "rgb(210,210,210)"}, {"label": "Gardena", "data": [8, 0, 0, 0, 0, 0, 0, 0, 0], "backgroundColor": "#9B59B6"}, {"label": "Husqvarna", "data": [0, 54, 0, 0, 0, 0, 91, 1, 0], "backgroundColor": "#E74C3C"}, {"label": "Greenworks", "data": [0, 0, 0, 0, 0, 333, 0, 0, 0], "backgroundColor": "rgb(210,210,210)"}, {"label": "roborock", "data": [0, 0, 158, 0, 0, 0, 0, 0, 51], "backgroundColor": "rgb(210,210,210)"}, {"label": "LEBOSBO", "data": [166, 0, 0, 0, 0, 0, 0, 0, 0], "backgroundColor": "rgb(210,210,210)"}, {"label": "其他", "data": [39, 77, 32, 105, 62, 17, 0, 0, 185], "backgroundColor": "rgba(201,199,204,0.7)"}], "totals": [251, 488, 291, 942, 522, 584, 348, 93, 364]}, "FR": {"labels": ["500以下", "500-800", "800-1000", "1000-1300", "1300-1500", "1500-1800", "1800-2000", "2000-2400", "2400以上"], "datasets": [{"label": "ECOVACS", "data": [660, 34, 180, 0, 285, 0, 0, 0, 0], "backgroundColor": "#FF3B30"}, {"label": "NAVIMOW", "data": [0, 9, 186, 51, 0, 0, 0, 0, 18], "backgroundColor": "#34C759"}, {"label": "Mammotion", "data": [0, 174, 123, 59, 226, 20, 0, 250, 0], "backgroundColor": "#007AFF"}, {"label": "WORX", "data": [44, 17, 242, 0, 43, 4, 0, 0, 0], "backgroundColor": "#5856D6"}, {"label": "MOVA", "data": [0, 622, 11, 5, 0, 0, 0, 0, 0], "backgroundColor": "rgb(210,210,210)"}, {"label": "dreame", "data": [0, 466, 47, 5, 0, 0, 0, 0, 15], "backgroundColor": "#F15BB5"}, {"label": "ANTHBOT", "data": [11, 67, 3, 0, 0, 6, 0, 0, 0], "backgroundColor": "#00C7BE"}, {"label": "Sunseeker", "data": [61, 7, 0, 0, 0, 0, 0, 0, 0], "backgroundColor": "#FF2D55"}, {"label": "YARDCARE", "data": [32, 1, 0, 0, 0, 0, 0, 0, 0], "backgroundColor": "#2ECC71"}, {"label": "eufy", "data": [0, 13, 3, 0, 0, 0, 0, 0, 0], "backgroundColor": "#AF52DE"}, {"label": "Bosch", "data": [41, 3, 0, 0, 0, 0, 0, 0, 0], "backgroundColor": "#F39C12"}, {"label": "TerraMow", "data": [0, 3, 4, 0, 0, 0, 0, 0, 0], "backgroundColor": "rgb(210,210,210)"}, {"label": "LawnMaster", "data": [46, 14, 0, 0, 0, 0, 0, 0, 0], "backgroundColor": "rgb(210,210,210)"}, {"label": "Gardena", "data": [8, 13, 1, 9, 0, 0, 0, 0, 0], "backgroundColor": "#9B59B6"}, {"label": "Husqvarna", "data": [0, 0, 24, 2, 0, 0, 0, 0, 0], "backgroundColor": "#E74C3C"}, {"label": "Greenworks", "data": [10, 0, 0, 0, 0, 0, 0, 0, 0], "backgroundColor": "rgb(210,210,210)"}, {"label": "roborock", "data": [0, 0, 0, 6, 0, 0, 0, 0, 0], "backgroundColor": "rgb(210,210,210)"}, {"label": "LEBOSBO", "data": [0, 0, 0, 0, 0, 0, 0, 0, 0], "backgroundColor": "rgb(210,210,210)"}, {"label": "其他", "data": [130, 3, 0, 0, 0, 0, 0, 0, 27], "backgroundColor": "rgba(201,199,204,0.7)"}], "totals": [1043, 1446, 824, 137, 554, 30, 0, 250, 60]}, "IT": {"labels": ["500以下", "500-800", "800-1000", "1000-1300", "1300-1500", "1500-1800", "1800-2000", "2000-2400", "2400以上"], "datasets": [{"label": "ECOVACS", "data": [286, 60, 259, 7, 0, 0, 0, 0, 0], "backgroundColor": "#FF3B30"}, {"label": "NAVIMOW", "data": [0, 63, 101, 31, 10, 53, 0, 0, 10], "backgroundColor": "#34C759"}, {"label": "Mammotion", "data": [0, 89, 2, 62, 45, 55, 10, 17, 31], "backgroundColor": "#007AFF"}, {"label": "WORX", "data": [49, 10, 41, 0, 0, 3, 0, 0, 0], "backgroundColor": "#5856D6"}, {"label": "MOVA", "data": [0, 89, 141, 28, 44, 0, 0, 0, 0], "backgroundColor": "rgb(210,210,210)"}, {"label": "dreame", "data": [0, 0, 105, 0, 0, 0, 0, 0, 10], "backgroundColor": "#F15BB5"}, {"label": "ANTHBOT", "data": [0, 18, 0, 0, 0, 0, 0, 0, 0], "backgroundColor": "#00C7BE"}, {"label": "Sunseeker", "data": [72, 18, 0, 0, 0, 0, 0, 0, 0], "backgroundColor": "#FF2D55"}, {"label": "YARDCARE", "data": [153, 8, 0, 0, 0, 0, 0, 0, 0], "backgroundColor": "#2ECC71"}, {"label": "eufy", "data": [0, 0, 0, 0, 0, 0, 0, 0, 0], "backgroundColor": "#AF52DE"}, {"label": "Bosch", "data": [21, 7, 0, 0, 0, 0, 0, 0, 0], "backgroundColor": "#F39C12"}, {"label": "TerraMow", "data": [0, 8, 0, 0, 0, 0, 0, 0, 0], "backgroundColor": "rgb(210,210,210)"}, {"label": "LawnMaster", "data": [39, 5, 0, 0, 0, 0, 0, 0, 0], "backgroundColor": "rgb(210,210,210)"}, {"label": "Gardena", "data": [0, 18, 0, 0, 0, 0, 0, 0, 0], "backgroundColor": "#9B59B6"}, {"label": "Husqvarna", "data": [0, 14, 0, 0, 0, 7, 0, 0, 0], "backgroundColor": "#E74C3C"}, {"label": "Greenworks", "data": [0, 0, 0, 0, 0, 0, 0, 0, 0], "backgroundColor": "rgb(210,210,210)"}, {"label": "roborock", "data": [0, 0, 0, 0, 0, 0, 0, 0, 0], "backgroundColor": "rgb(210,210,210)"}, {"label": "LEBOSBO", "data": [28, 0, 0, 0, 0, 0, 0, 0, 0], "backgroundColor": "rgb(210,210,210)"}, {"label": "其他", "data": [77, 8, 0, 6, 8, 7, 0, 0, 9], "backgroundColor": "rgba(201,199,204,0.7)"}], "totals": [725, 415, 649, 134, 107, 125, 10, 17, 60]}, "ES": {"labels": ["500以下", "500-800", "800-1000", "1000-1300", "1300-1500", "1500-1800", "1800-2000", "2000-2400", "2400以上"], "datasets": [{"label": "ECOVACS", "data": [56, 15, 36, 0, 0, 0, 0, 0, 0], "backgroundColor": "#FF3B30"}, {"label": "NAVIMOW", "data": [0, 20, 45, 25, 0, 0, 0, 0, 0], "backgroundColor": "#34C759"}, {"label": "Mammotion", "data": [4, 98, 4, 22, 46, 2, 4, 45, 25], "backgroundColor": "#007AFF"}, {"label": "WORX", "data": [13, 90, 0, 23, 0, 0, 0, 0, 0], "backgroundColor": "#5856D6"}, {"label": "MOVA", "data": [0, 112, 1, 5, 0, 0, 0, 0, 0], "backgroundColor": "rgb(210,210,210)"}, {"label": "dreame", "data": [0, 0, 0, 138, 0, 0, 3, 4, 0], "backgroundColor": "#F15BB5"}, {"label": "ANTHBOT", "data": [0, 21, 0, 0, 0, 0, 0, 0, 0], "backgroundColor": "#00C7BE"}, {"label": "Sunseeker", "data": [0, 14, 4, 0, 0, 0, 0, 0, 0], "backgroundColor": "#FF2D55"}, {"label": "YARDCARE", "data": [40, 4, 0, 0, 0, 0, 0, 0, 0], "backgroundColor": "#2ECC71"}, {"label": "eufy", "data": [0, 0, 16, 0, 0, 0, 0, 0, 0], "backgroundColor": "#AF52DE"}, {"label": "Bosch", "data": [25, 17, 0, 0, 0, 0, 0, 0, 0], "backgroundColor": "#F39C12"}, {"label": "TerraMow", "data": [0, 0, 0, 0, 0, 0, 0, 0, 0], "backgroundColor": "rgb(210,210,210)"}, {"label": "LawnMaster", "data": [21, 0, 0, 0, 0, 0, 0, 0, 0], "backgroundColor": "rgb(210,210,210)"}, {"label": "Gardena", "data": [0, 10, 0, 4, 0, 0, 0, 0, 0], "backgroundColor": "#9B59B6"}, {"label": "Husqvarna", "data": [0, 0, 0, 0, 0, 0, 0, 0, 0], "backgroundColor": "#E74C3C"}, {"label": "Greenworks", "data": [0, 0, 0, 0, 0, 0, 0, 0, 0], "backgroundColor": "rgb(210,210,210)"}, {"label": "roborock", "data": [0, 0, 1, 0, 0, 0, 0, 0, 0], "backgroundColor": "rgb(210,210,210)"}, {"label": "LEBOSBO", "data": [3, 0, 0, 0, 0, 0, 0, 0, 0], "backgroundColor": "rgb(210,210,210)"}, {"label": "其他", "data": [38, 44, 0, 0, 0, 0, 0, 0, 0], "backgroundColor": "rgba(201,199,204,0.7)"}], "totals": [200, 445, 107, 217, 46, 2, 7, 49, 25]}, "GB": {"labels": ["500以下", "500-800", "800-1000", "1000-1300", "1300-1500", "1500-1800", "1800-2000", "2000-2400", "2400以上"], "datasets": [{"label": "ECOVACS", "data": [83, 5, 0, 0, 0, 0, 0, 0, 0], "backgroundColor": "#FF3B30"}, {"label": "NAVIMOW", "data": [0, 5, 200, 123, 8, 53, 0, 0, 0], "backgroundColor": "#34C759"}, {"label": "Mammotion", "data": [0, 88, 47, 56, 0, 0, 3, 19, 0], "backgroundColor": "#007AFF"}, {"label": "WORX", "data": [17, 223, 0, 0, 0, 0, 0, 0, 0], "backgroundColor": "#5856D6"}, {"label": "MOVA", "data": [50, 15, 0, 0, 0, 0, 0, 0, 0], "backgroundColor": "rgb(210,210,210)"}, {"label": "dreame", "data": [0, 0, 15, 0, 0, 0, 0, 0, 0], "backgroundColor": "#F15BB5"}, {"label": "ANTHBOT", "data": [14, 0, 0, 0, 0, 20, 0, 0, 0], "backgroundColor": "#00C7BE"}, {"label": "Sunseeker", "data": [0, 2, 0, 0, 0, 0, 0, 0, 0], "backgroundColor": "#FF2D55"}, {"label": "YARDCARE", "data": [99, 0, 0, 0, 0, 0, 0, 0, 0], "backgroundColor": "#2ECC71"}, {"label": "eufy", "data": [0, 0, 0, 0, 41, 0, 0, 0, 0], "backgroundColor": "#AF52DE"}, {"label": "Bosch", "data": [172, 0, 0, 0, 0, 0, 0, 0, 0], "backgroundColor": "#F39C12"}, {"label": "TerraMow", "data": [0, 0, 0, 0, 0, 0, 0, 0, 0], "backgroundColor": "rgb(210,210,210)"}, {"label": "LawnMaster", "data": [186, 0, 0, 0, 0, 0, 0, 0, 0], "backgroundColor": "rgb(210,210,210)"}, {"label": "Gardena", "data": [5, 0, 0, 0, 0, 0, 0, 0, 0], "backgroundColor": "#9B59B6"}, {"label": "Husqvarna", "data": [0, 0, 1, 0, 0, 0, 0, 0, 0], "backgroundColor": "#E74C3C"}, {"label": "Greenworks", "data": [0, 0, 0, 0, 0, 0, 0, 0, 0], "backgroundColor": "rgb(210,210,210)"}, {"label": "roborock", "data": [0, 0, 0, 0, 0, 0, 0, 0, 0], "backgroundColor": "rgb(210,210,210)"}, {"label": "LEBOSBO", "data": [0, 0, 0, 0, 0, 0, 0, 0, 0], "backgroundColor": "rgb(210,210,210)"}, {"label": "其他", "data": [110, 0, 0, 4, 0, 0, 0, 0, 2], "backgroundColor": "rgba(201,199,204,0.7)"}], "totals": [736, 338, 263, 183, 49, 73, 3, 19, 2]}}};
+if (PR_DATA && PR_DATA.overall) {
+    // Overall
+    buildPrLegend('pr-legend-ov', PR_DATA.overall.datasets);
+    const ctxPrOv = document.getElementById('prChartOverall');
+    if (ctxPrOv) {
+        new Chart(ctxPrOv, {
+            type: 'bar',
+            data: {
+                labels: PR_DATA.overall.labels,
+                datasets: PR_DATA.overall.datasets.map(ds => ({
+                    label: ds.label, data: ds.data,
+                    backgroundColor: ds.backgroundColor,
+                    borderWidth: 0.5,
+                }))
+            },
+            options: {
+                responsive: true, maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                    x: { stacked: true, grid: { display: false }, ticks: { font: { size: 10, weight: '600' } } },
+                    y: { stacked: true, beginAtZero: true, grid: { color: 'rgba(0,0,0,0.06)' }, ticks: { font: { size: 10 } } }
+                }
+            }
+        });
     }
-  });
-});
+
+    // Country charts
+    Object.keys(PR_DATA.countries).forEach(code => {
+        const cd = PR_DATA.countries[code];
+        buildPrLegend('pr-legend-' + code, cd.datasets);
+        const el = document.getElementById('prChartCountry-' + code);
+        if (!el) return;
+        new Chart(el, {
+            type: 'bar',
+            data: {
+                labels: cd.labels,
+                datasets: cd.datasets.map(ds => ({
+                    label: ds.label, data: ds.data,
+                    backgroundColor: ds.backgroundColor,
+                    borderWidth: 0.5,
+                }))
+            },
+            options: {
+                responsive: true, maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                    x: { stacked: true, grid: { display: false }, ticks: { font: { size: 9 } } },
+                    y: { stacked: true, beginAtZero: true, grid: { color: 'rgba(0,0,0,0.06)' }, ticks: { font: { size: 9 } } }
+                }
+            }
+        });
+    });
+}
+
+function buildPrLegend(containerId, datasets) {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+    datasets.forEach(ds => {
+        const item = document.createElement('span');
+        item.className = 'legend-item';
+        item.innerHTML = '<span class="legend-dot" style="background:' + ds.backgroundColor + '"></span>' + ds.label;
+        container.appendChild(item);
+    });
+}
 </script>
 </div></body></html>
